@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ARAI | Producción audiovisual y experiencias inmersivas del Iberá</title>
+<meta name="description" content="ARAI produce el material audiovisual de los pueblos del Iberá y lo convierte en experiencias 360°, realidad aumentada, webs lúdicas e internet para eventos.">
+<meta name="theme-color" content="#26224D">
+<meta property="og:title" content="ARAI. El Iberá, contado desde adentro.">
+<meta property="og:description" content="Producción audiovisual, recorridos 360°, realidad aumentada, juegos serios e internet para eventos.">
+<link rel="preload" href="assets/fonts/MPLUSRounded1c-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/MPLUSRounded1c-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'M PLUS Rounded 1c';font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/MPLUSRounded1c-Regular.woff2) format('woff2')}@font-face{font-family:'M PLUS Rounded 1c';font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/MPLUSRounded1c-Medium.woff2) format('woff2')}@font-face{font-family:'M PLUS Rounded 1c';font-weight:700;font-style:normal;font-display:swap;src:url(assets/fonts/MPLUSRounded1c-Bold.woff2) format('woff2')}@font-face{font-family:'M PLUS Rounded 1c';font-weight:800;font-style:normal;font-display:swap;src:url(assets/fonts/MPLUSRounded1c-ExtraBold.woff2) format('woff2')}
+:root{--azul:#0066E2;--cielo:#008BFC;--indigo:#1420DD;--rosa:#FE2C73;--menta:#05FBA4;--noche:#26224D;--claro:#F9F9FA;--pale:#CEDFF1;--mono:'M PLUS Rounded 1c',system-ui,sans-serif;--sans:'M PLUS Rounded 1c',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--noche);color:#fff;font-family:var(--sans);-webkit-tap-highlight-color:transparent}
+a-scene{position:fixed;inset:0}
+.a-enter-vr,.a-enter-vr-button{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--menta);outline-offset:3px}
+
+/* HUD */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5}
+#hud>*{pointer-events:auto}
+@media(max-width:700px){#b-lista .l{display:none}}
+#marca{position:absolute;left:clamp(14px,3vw,32px);top:clamp(12px,2.4vw,24px);display:block}
+#marca img{height:clamp(30px,4.4vw,44px);display:block}
+#acciones{position:absolute;right:clamp(12px,3vw,32px);top:clamp(12px,2.4vw,24px);display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.85);background:rgba(38,34,77,.55);backdrop-filter:blur(6px);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff}
+.btn:hover{background:rgba(38,34,77,.85)}
+.btn.primario{background:var(--menta);color:var(--noche);border-color:var(--menta);font-weight:700}
+.btn.primario:hover{background:#fff;border-color:#fff}
+#pista{font-weight:700;position:absolute;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:8px 14px;border-radius:999px;background:rgba(38,34,77,.55);transition:opacity .6s;white-space:nowrap}
+#chips{position:absolute;left:0;right:0;bottom:0;padding:10px clamp(10px,3vw,32px) calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(to top,rgba(38,34,77,.78),rgba(38,34,77,0))}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);background:rgba(38,34,77,.6);backdrop-filter:blur(6px);font-family:var(--mono);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.chip[aria-current="true"]{background:#fff;color:var(--noche);border-color:#fff}
+@media(min-width:900px){#chips{justify-content:center}body.panel #chips{right:min(440px,100%);justify-content:flex-start}}
+
+/* Nubes ancladas */
+#nubes{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.anchor{position:absolute;left:0;top:0;will-change:transform;opacity:0;transition:opacity .5s}
+.anchor.on{opacity:1}
+.nube{pointer-events:auto;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;width:var(--w,190px);transform:translate(-50%,-50%);animation:flota 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+.nube::before{content:"";position:absolute;left:50%;top:38%;width:130%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.6);background:radial-gradient(closest-side,rgba(255,255,255,.26),rgba(255,255,255,0));opacity:0;transition:opacity .35s,transform .45s}
+.nube svg{width:100%;height:auto;display:block;position:relative;fill:#fff;transition:fill .25s,transform .35s;filter:drop-shadow(0 2px 10px rgba(20,32,221,.35))}
+.nube .et{position:relative;font-family:var(--mono);font-weight:800;font-size:clamp(12px,1.25vw,14px);letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.25;max-width:100%;text-shadow:0 1px 8px rgba(20,32,221,.7)}
+.nube:hover::before,.nube.sel::before{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.nube:hover svg,.nube.sel svg{fill:var(--menta);transform:scale(1.06)}
+.nube.big{--w:min(280px,34vw)}
+@keyframes flota{0%,100%{translate:0 -6px}50%{translate:0 6px}}
+@media(max-width:700px){.nube{--w:130px}.nube.big{--w:180px}}
+.rm *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.nube{animation:none}.anchor{transition:none}}
+
+/* Panel */
+#panel{position:fixed;z-index:8;right:0;top:0;bottom:0;width:min(440px,100%);background:rgba(38,34,77,.94);backdrop-filter:blur(10px);padding:clamp(20px,3vw,36px);padding-bottom:calc(24px + env(safe-area-inset-bottom));overflow:auto;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:16px;border-left:1.5px solid rgba(255,255,255,.25)}
+#panel.abierto{transform:none}
+#panel .cat{font-weight:800;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--menta)}
+#panel h2{margin:0;font-family:var(--mono);font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:.01em}
+#panel p{margin:0;font-size:17px;line-height:1.5;color:#fff}
+#panel ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+#panel li{font-size:16px;line-height:1.45;padding-left:22px;position:relative}
+#panel li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:2px;background:var(--menta)}
+#panel .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+#panel .nav{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.2)}
+#cerrar{align-self:flex-end;min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);background:transparent;font-size:22px;line-height:1}
+@media(max-width:700px){#acciones .btn{min-height:40px;padding:0 12px;font-size:11px}#b-giro{position:fixed;right:12px;top:62px}#panel{top:auto;height:min(58vh,480px);width:100%;border-left:0;border-top:1.5px solid rgba(255,255,255,.25);border-radius:20px 20px 0 0;transform:translateY(105%)}#panel.abierto{transform:none}}
+
+/* Intro */
+#intro{position:fixed;inset:0;z-index:9;display:grid;place-items:center;text-align:center;padding:24px;color:var(--noche);transition:opacity 1.6s ease;background:radial-gradient(closest-side,rgba(249,249,250,.86),rgba(249,249,250,0))}
+#intro.fuera{opacity:0;pointer-events:none}
+#intro .caja{display:grid;gap:18px;justify-items:center;max-width:520px}
+#intro img{width:min(240px,56vw);height:auto}
+#intro p{margin:0;font-size:clamp(17px,2.4vw,20px);line-height:1.45;font-weight:500}
+#intro .btn{background:var(--noche);border-color:var(--noche);color:#fff;font-size:14px;padding:0 26px;min-height:52px}
+#intro .btn:hover{background:var(--indigo);border-color:var(--indigo)}
+#intro small{font-weight:700;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+
+/* Lista alternativa */
+#lista{position:fixed;inset:0;z-index:12;background:var(--claro);color:var(--noche);overflow:auto;padding:clamp(20px,5vw,56px);display:none}
+#lista.abierta{display:block}
+#lista .in{max-width:880px;margin:0 auto;display:grid;gap:26px}
+#lista h1{font-family:var(--mono);font-weight:800;font-size:clamp(28px,5vw,44px);margin:0;line-height:1.1}
+#lista .lead{font-size:19px;line-height:1.5;margin:0;max-width:60ch}
+#lista article{border-top:2px solid var(--noche);padding-top:16px;display:grid;gap:8px}
+#lista h2{margin:0;font-family:var(--mono);font-weight:800;font-size:22px}
+#lista p{margin:0;font-size:17px;line-height:1.5}
+#lista ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:16px}
+#lista .btn{background:var(--noche);border-color:var(--noche);color:#fff;width:fit-content}
+#lista .btn.primario{background:var(--azul);border-color:var(--azul);color:#fff}
+#lista .cerrar{position:sticky;top:0;justify-self:end}
+</style>
+<script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+<script>
+const rad=d=>d*Math.PI/180;const movil=matchMedia("(max-width:700px)").matches||/Android|iPhone|iPad/i.test(navigator.userAgent);let ready=false;
+/* ---------- Componentes A-Frame ---------- */
+AFRAME.registerComponent('arai-sky',{init(){
+  this.el.setAttribute('material',{shader:'flat',src:movil?'assets/cielo-azul-2048.jpg':'assets/cielo-azul-4096.jpg'});
+}});
+AFRAME.registerComponent('nubes',{
+  init(){this.v=new AFRAME.THREE.Vector3();this.hechas=false},
+  tock(){
+    const cam=this.el.camera; if(!cam)return;
+    cam.updateMatrixWorld();
+    const w=innerWidth,h=innerHeight;
+    SERVICIOS.forEach((s,i)=>{
+      const a=rad(s.az+(window.reducir?0:3*Math.sin(performance.now()/7000+i*1.7))),e=rad(s.el+(window.reducir?0:1.2*Math.sin(performance.now()/5200+i)));
+      this.v.set(Math.sin(a)*Math.cos(e),Math.sin(e),-Math.cos(a)*Math.cos(e)).multiplyScalar(10);
+      this.v.y+=1.6;this.v.project(cam);
+      const el=s.anchor; const visible=this.v.z<1&&Math.abs(this.v.x)<1.15&&Math.abs(this.v.y)<1.15;
+      el.classList.toggle('on',visible&&ready);
+      if(visible)el.style.transform=`translate3d(${(this.v.x*.5+.5)*w}px,${(-this.v.y*.5+.5)*h}px,0)`;
+    });
+  }
+});
+
+
+
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="iso" viewBox="270 165 150 78"><path fill-rule="nonzero" d="M 385.339844 237.992188 L 333.929688 237.992188 C 332.769531 237.992188 331.832031 237.054688 331.832031 235.894531 C 331.832031 234.734375 332.769531 233.796875 333.929688 233.796875 L 385.339844 233.796875 C 386.5 233.796875 387.4375 234.734375 387.4375 235.894531 C 387.4375 237.054688 386.5 237.992188 385.339844 237.992188  M 398.355469 237.984375 C 397.195312 237.984375 396.257812 237.054688 396.257812 235.894531 C 396.257812 231.117188 392.886719 226.957031 388.246094 225.976562 C 387.625 225.84375 387.097656 225.441406 386.8125 224.878906 C 386.523438 224.316406 386.503906 223.65625 386.757812 223.074219 C 387.753906 220.816406 388.257812 218.402344 388.257812 215.898438 C 388.257812 206.03125 380.230469 198.003906 370.359375 198.003906 C 368.835938 198.003906 367.328125 198.195312 365.878906 198.570312 C 365.324219 198.710938 364.742188 198.628906 364.257812 198.332031 C 363.773438 198.035156 363.425781 197.554688 363.300781 197 C 360.234375 183.410156 347.882812 173.546875 333.929688 173.546875 C 332.769531 173.546875 331.832031 172.605469 331.832031 171.449219 C 331.832031 170.289062 332.769531 169.347656 333.929688 169.347656 C 349.390625 169.347656 362.660156 179.417969 366.882812 194.078125 C 368.027344 193.898438 369.1875 193.804688 370.359375 193.804688 C 382.542969 193.804688 392.453125 203.714844 392.453125 215.898438 C 392.453125 218.191406 392.109375 220.425781 391.429688 222.570312 C 396.777344 224.707031 400.453125 229.964844 400.453125 235.875 C 400.453125 237.03125 399.515625 237.984375 398.355469 237.984375  M 302.511719 198.640625 C 302.359375 198.640625 302.203125 198.621094 302.046875 198.585938 C 300.917969 198.332031 300.207031 197.210938 300.460938 196.078125 C 304.015625 180.339844 317.777344 169.351562 333.929688 169.351562 C 335.085938 169.351562 336.027344 170.289062 336.027344 171.449219 C 336.027344 172.605469 335.085938 173.546875 333.929688 173.546875 C 319.976562 173.546875 307.625 183.410156 304.558594 197.003906 C 304.335938 197.976562 303.46875 198.640625 302.511719 198.640625  M 404.347656 218.945312 L 390.332031 218.945312 C 389.175781 218.945312 388.234375 218.007812 388.234375 216.847656 C 388.234375 215.691406 389.175781 214.75 390.332031 214.75 L 404.347656 214.75 C 405.507812 214.75 406.445312 215.691406 406.445312 216.847656 C 406.445312 218.007812 405.507812 218.945312 404.347656 218.945312  M 412.679688 218.941406 C 411.523438 218.941406 410.582031 218.007812 410.582031 216.847656 C 410.582031 214.144531 408.675781 211.789062 406.050781 211.234375 C 405.429688 211.105469 404.90625 210.703125 404.617188 210.140625 C 404.328125 209.578125 404.308594 208.914062 404.5625 208.335938 C 405.160156 206.988281 405.460938 205.546875 405.460938 204.042969 C 405.460938 198.144531 400.65625 193.34375 394.753906 193.34375 C 393.84375 193.34375 392.941406 193.457031 392.074219 193.683594 C 391.523438 193.824219 390.941406 193.742188 390.457031 193.445312 C 389.96875 193.148438 389.625 192.667969 389.5 192.113281 C 387.613281 183.753906 380.015625 177.6875 371.429688 177.6875 C 370.273438 177.6875 369.332031 176.746094 369.332031 175.585938 C 369.332031 174.429688 370.273438 173.488281 371.429688 173.488281 C 381.449219 173.488281 390.078125 179.871094 393.066406 189.242188 C 393.625 189.179688 394.1875 189.144531 394.753906 189.144531 C 402.972656 189.144531 409.65625 195.828125 409.65625 204.042969 C 409.65625 205.363281 409.488281 206.648438 409.15625 207.894531 C 412.515625 209.519531 414.777344 212.980469 414.777344 216.835938 C 414.777344 217.996094 413.839844 218.941406 412.679688 218.941406  M 391.269531 192.65625 C 390.355469 192.65625 389.515625 192.054688 389.25 191.132812 C 387 183.21875 379.671875 177.691406 371.433594 177.691406 C 366.625 177.691406 362.070312 179.523438 358.601562 182.851562 C 357.765625 183.652344 356.4375 183.628906 355.636719 182.792969 C 354.832031 181.957031 354.859375 180.625 355.695312 179.824219 C 359.949219 175.742188 365.535156 173.492188 371.433594 173.492188 C 381.535156 173.492188 390.523438 180.273438 393.289062 189.984375 C 393.605469 191.097656 392.957031 192.257812 391.84375 192.574219 C 391.652344 192.628906 391.457031 192.65625 391.269531 192.65625  M 314.683594 231.441406 L 290.769531 231.441406 C 289.613281 231.441406 288.671875 230.503906 288.671875 229.34375 C 288.671875 228.1875 289.613281 227.246094 290.769531 227.246094 L 314.683594 227.246094 C 315.84375 227.246094 316.785156 228.1875 316.785156 229.34375 C 316.785156 230.503906 315.84375 231.441406 314.683594 231.441406  M 276.15625 213.136719 C 276.003906 213.136719 275.847656 213.121094 275.691406 213.085938 C 274.5625 212.828125 273.851562 211.707031 274.109375 210.578125 C 275.878906 202.742188 282.730469 197.265625 290.769531 197.265625 C 291.929688 197.265625 292.867188 198.207031 292.867188 199.367188 C 292.867188 200.527344 291.929688 201.464844 290.769531 201.464844 C 284.800781 201.464844 279.515625 205.683594 278.203125 211.5 C 277.980469 212.476562 277.117188 213.136719 276.15625 213.136719  M 320.738281 231.4375 C 319.582031 231.4375 318.640625 230.503906 318.640625 229.34375 C 318.640625 227.652344 317.445312 226.175781 315.804688 225.828125 C 315.183594 225.695312 314.65625 225.296875 314.371094 224.730469 C 314.082031 224.171875 314.0625 223.507812 314.316406 222.929688 C 314.71875 222.019531 314.921875 221.050781 314.921875 220.042969 C 314.921875 216.070312 311.6875 212.839844 307.714844 212.839844 C 307.101562 212.839844 306.496094 212.917969 305.914062 213.070312 C 305.363281 213.210938 304.78125 213.125 304.292969 212.828125 C 303.808594 212.535156 303.464844 212.054688 303.339844 211.5 C 302.027344 205.683594 296.742188 201.464844 290.769531 201.464844 C 289.613281 201.464844 288.671875 200.523438 288.671875 199.367188 C 288.671875 198.207031 289.613281 197.269531 290.769531 197.269531 C 298.144531 197.269531 304.519531 201.871094 306.890625 208.675781 C 307.164062 208.652344 307.4375 208.644531 307.714844 208.644531 C 314.003906 208.644531 319.117188 213.757812 319.117188 220.042969 C 319.117188 220.890625 319.023438 221.726562 318.84375 222.539062 C 321.25 223.886719 322.835938 226.472656 322.835938 229.335938 C 322.835938 230.496094 321.898438 231.4375 320.738281 231.4375  M 290.773438 231.4375 C 281.351562 231.4375 273.6875 223.773438 273.6875 214.355469 C 273.6875 204.933594 281.351562 197.273438 290.773438 197.273438 C 298.367188 197.273438 305.125 202.371094 307.203125 209.667969 C 307.519531 210.785156 306.875 211.945312 305.757812 212.261719 C 304.644531 212.578125 303.484375 211.933594 303.164062 210.816406 C 301.597656 205.3125 296.5 201.46875 290.773438 201.46875 C 283.667969 201.46875 277.882812 207.25 277.882812 214.355469 C 277.882812 221.460938 283.667969 227.242188 290.773438 227.242188 C 291.929688 227.242188 292.871094 228.179688 292.871094 229.339844 C 292.871094 230.496094 291.929688 231.4375 290.773438 231.4375 "/></symbol></svg>
+
+<a-scene loading-screen="enabled:false" vr-mode-ui="enabled:false" device-orientation-permission-ui="enabled:false" renderer="antialias:false;colorManagement:true" nubes>
+  <a-sky id="cielo" radius="500" rotation="0 -90 0" arai-sky></a-sky>
+  <a-sky id="niebla" radius="480" rotation="0 -90 0" material="shader:flat;transparent:true;opacity:1;src:assets/niebla-2048.jpg"></a-sky>
+  <a-entity camera="fov:72" look-controls="magicWindowTrackingEnabled:false;reverseMouseDrag:false;touchEnabled:true" wasd-controls="enabled:false" position="0 1.6 0"></a-entity>
+</a-scene>
+
+<div id="nubes" aria-hidden="false"></div>
+
+<div id="hud">
+  <a id="marca" href="#" aria-label="ARAI, inicio"><img src="assets/arai-logo-horizontal-blanco.png" alt="ARAI" width="140" height="38"></a>
+  <div id="acciones">
+    <button class="btn" id="b-giro" hidden aria-pressed="false">Giroscopio</button>
+    <button class="btn" id="b-lista"><span class="l">Ver como </span>lista</button>
+    <button class="btn primario" id="b-contacto">Contacto</button>
+  </div>
+  <div id="pista" role="status">Arrastrá para mirar. Tocá una nube.</div>
+  <nav id="chips" aria-label="Servicios de ARAI"></nav>
+</div>
+
+<aside id="panel" role="dialog" aria-modal="false" aria-labelledby="p-titulo" tabindex="-1">
+  <button id="cerrar" aria-label="Cerrar">&times;</button>
+  <span class="cat" id="p-cat"></span>
+  <h2 id="p-titulo"></h2>
+  <p id="p-baj"></p>
+  <ul id="p-pts"></ul>
+  <div class="cta"><a class="btn primario" id="p-wa" target="_blank" rel="noopener">Consultar por WhatsApp</a><a class="btn" id="p-mail">Escribir por correo</a></div>
+  <div class="nav"><button class="btn" id="p-ant">&larr; Anterior</button><button class="btn" id="p-sig">Siguiente &rarr;</button></div>
+</aside>
+
+<section id="intro" aria-label="Bienvenida">
+  <div class="caja">
+    <img src="assets/arai-logo-vertical-navy.png" alt="ARAI" width="240" height="203">
+    <p>Producimos el material audiovisual de los pueblos del Iberá y lo convertimos en experiencias para recorrer el territorio.</p>
+    <button class="btn" id="entrar">Entrar al cielo</button>
+    <small>Funciona mejor con el celular en vertical o con una compu</small>
+  </div>
+</section>
+
+<section id="lista" aria-label="Servicios de ARAI en lista">
+  <div class="in">
+    <button class="btn cerrar" id="l-cerrar">Volver al cielo</button>
+    <h1>ARAI</h1>
+    <p class="lead" id="l-lead"></p>
+    <div id="l-items" style="display:grid;gap:26px"></div>
+  </div>
+</section>
+
+<script>
+/* ---------- Datos (local; luego se leen de Supabase con este mismo respaldo) ---------- */
+const CONTACTO={whatsapp:'5493790000000',correo:'contacto@arai.example'}; // TODO reemplazar por datos reales
+const SERVICIOS=[
+ {id:'arai',cat:'Quiénes somos',nube:'ARAI',az:0,el:27,big:true,
+  bajada:'Producimos el material audiovisual de los pueblos del Iberá y, sobre ese mismo archivo, armamos experiencias para recorrer el territorio desde el celular.',
+  puntos:['Equipo de Corrientes: Verónica Seniquel (diseño y experiencias) y Carlos Richieri (tecnología y conectividad)','Antecedentes: Casa Iberá, Huellas en Loreto, Riachuelo y Empedrado','Trabajamos con jóvenes y guías del lugar']},
+ {id:'audiovisual',cat:'Servicio 1',nube:'Producción audiovisual',az:-45,el:20,
+  bajada:'Videos turísticos, patrimoniales y de eventos, con dron, cámara 4K y motion, para municipios y operadores.',
+  puntos:['Convenio anual de 3 producciones','Video turístico con dron y video patrimonial con motion','Cobertura de eventos y jornadas de registro para el archivo del pueblo']},
+ {id:'360',cat:'Servicio 2',nube:'Recorridos 360° y VR',az:45,el:25,
+  bajada:'Tours panorámicos para recorrer un lugar desde el celular, la compu o un visor, con el material propio del pueblo.',
+  puntos:['Pack dron y 360° por locación','Tour 360° simple o avanzado','Modo visor VR en el navegador, sin instalar nada']},
+ {id:'ra',cat:'Servicio 3',nube:'Realidad aumentada',az:-95,el:31,
+  bajada:'Rutas y salas con realidad aumentada que se abren con el celular, sin descargar aplicaciones.',
+  puntos:['Rutas gamificadas con GPS, como Huellas en Loreto','RA por QR en museos y centros de interpretación','Contenidos pensados en español, guaraní y portugués']},
+ {id:'ludico',cat:'Servicio 4',nube:'Webs lúdicas y juegos serios',az:95,el:18,
+  bajada:'Páginas con retos, insignias y búsquedas del tesoro, y videojuegos web sobre territorio, biodiversidad y memoria.',
+  puntos:['Micrositios lúdicos que el municipio puede actualizar','Videojuegos serios web, como Yateí y TEKO','Mapas interactivos y paneles de uso']},
+ {id:'internet',cat:'Servicio 5',nube:'Internet para eventos',az:180,el:26,
+  bajada:'Conexión satelital Starlink en el lugar del evento, con el Wi-Fi dividido en dos redes: una pública y otra para la organización.',
+  puntos:['Red pública para asistentes','Red dedicada para acreditaciones, cobros y transmisión','Se contrata sola o junto con la cobertura del evento']}
+];
+
+/* ---------- Utilidades ---------- */
+const $=s=>document.querySelector(s);
+const reducir=matchMedia('(prefers-reduced-motion: reduce)').matches;window.reducir=reducir;
+if(reducir)document.documentElement.classList.add('rm');
+const wa=t=>`https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(t)}`;
+let actual=-1, interactuo=false, scene, lc;
+
+/* ---------- Construcción de la interfaz ---------- */
+function construir(){
+  const cont=$('#nubes'), chips=$('#chips');
+  SERVICIOS.forEach((s,i)=>{
+    const an=document.createElement('div');an.className='anchor';an.style.transitionDelay=(i*170)+'ms';
+    const b=document.createElement('button');b.className='nube'+(s.big?' big':'');b.tabIndex=-1;b.setAttribute('aria-hidden','true');
+    b.style.setProperty('--d',(-i*1.3)+'s');
+    b.innerHTML='<svg viewBox="0 0 150 78"><use href="#iso"/></svg><span class="et"></span>';
+    b.querySelector('.et').textContent=s.nube;
+    b.addEventListener('click',()=>abrir(i));
+    an.appendChild(b);cont.appendChild(an);s.anchor=an;s.btn=b;
+    const c=document.createElement('button');c.className='chip';c.textContent=s.nube;
+    c.addEventListener('click',()=>abrir(i));
+    c.addEventListener('focus',()=>{if(actual<0)mirar(i)});
+    chips.appendChild(c);s.chip=c;
+  });
+  const items=$('#l-items');
+  $('#l-lead').textContent=SERVICIOS[0].bajada;
+  SERVICIOS.slice(1).forEach(s=>{
+    const a=document.createElement('article');
+    a.innerHTML=`<h2></h2><p></p><ul></ul>`;
+    a.querySelector('h2').textContent=s.nube;a.querySelector('p').textContent=s.bajada;
+    s.puntos.forEach(t=>{const li=document.createElement('li');li.textContent=t;a.querySelector('ul').appendChild(li)});
+    items.appendChild(a);
+  });
+  const cta=document.createElement('div');cta.style.cssText='display:flex;gap:10px;flex-wrap:wrap';
+  cta.innerHTML=`<a class="btn primario" target="_blank" rel="noopener" href="${wa('Hola ARAI, quiero consultar por sus servicios.')}">Consultar por WhatsApp</a><a class="btn" href="mailto:${CONTACTO.correo}">Escribir por correo</a>`;
+  items.appendChild(cta);
+}
+
+/* ---------- Cámara ---------- */
+let tween=null;
+function irA(yaw,pitch,ms=1100){
+  const y=lc.yawObject.rotation.y, p=lc.pitchObject.rotation.x;
+  let dy=((yaw-y+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+  const t0=performance.now(); const dur=reducir?1:ms;
+  tween={t0,dur,y,dy,p,dp:pitch-p};
+}
+function paso(){
+  if(tween){const k=Math.min(1,(performance.now()-tween.t0)/tween.dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    lc.yawObject.rotation.y=tween.y+tween.dy*e;lc.pitchObject.rotation.x=tween.p+tween.dp*e;if(k>=1)tween=null}
+  else if(!interactuo&&ready&&!reducir&&actual<0){lc.yawObject.rotation.y-=0.0016}
+  requestAnimationFrame(paso);
+}
+function mirar(i,conPanel=false){
+  const s=SERVICIOS[i];
+  const dx=conPanel&&innerWidth>700?rad(14):0, dp=conPanel&&innerWidth<=700?rad(-24):0;
+  irA(-(rad(s.az)+dx),Math.max(-.2,Math.min(.9,rad(s.el)+dp)));
+}
+
+/* ---------- Panel ---------- */
+let gatillo=null;
+function abrir(i){
+  actual=i;const s=SERVICIOS[i];interactuo=true;
+  $('#p-cat').textContent=s.cat;$('#p-titulo').textContent=s.nube==='ARAI'?'ARAI':s.nube;
+  $('#p-baj').textContent=s.bajada;
+  const ul=$('#p-pts');ul.innerHTML='';s.puntos.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+  const msg=i===0?'Hola ARAI, quiero hacerles una consulta.':`Hola ARAI, quiero consultar por ${s.nube.toLowerCase()}.`;
+  $('#p-wa').href=wa(msg);$('#p-mail').href=`mailto:${CONTACTO.correo}?subject=${encodeURIComponent('Consulta: '+s.nube)}&body=${encodeURIComponent(msg)}`;
+  $('#panel').classList.add('abierto');document.body.classList.add('panel');
+  SERVICIOS.forEach((x,j)=>{x.btn.classList.toggle('sel',j===i);x.chip.setAttribute('aria-current',j===i?'true':'false')});
+  $('#pista').style.opacity=0;
+  mirar(i,true);
+  gatillo=document.activeElement;
+  setTimeout(()=>$('#panel').focus({preventScroll:true}),reducir?0:200);
+}
+function cerrar(){
+  $('#panel').classList.remove('abierto');document.body.classList.remove('panel');actual=-1;
+  SERVICIOS.forEach(x=>{x.btn.classList.remove('sel');x.chip.removeAttribute('aria-current')});
+  if(gatillo&&gatillo.focus)gatillo.focus({preventScroll:true});
+}
+
+/* ---------- Eventos ---------- */
+function eventos(){
+  $('#cerrar').onclick=cerrar;
+  $('#p-sig').onclick=()=>abrir((actual+1)%SERVICIOS.length);
+  $('#p-ant').onclick=()=>abrir((actual-1+SERVICIOS.length)%SERVICIOS.length);
+  $('#b-contacto').onclick=()=>abrir(0);
+  $('#b-lista').onclick=()=>{$('#lista').classList.add('abierta');$('#l-cerrar').focus()};
+  $('#l-cerrar').onclick=()=>{$('#lista').classList.remove('abierta');$('#b-lista').focus()};
+  $('#marca').onclick=e=>{e.preventDefault();cerrar();irA(0,rad(9))};
+  addEventListener('keydown',e=>{
+    if(e.key==='Escape'){if($('#lista').classList.contains('abierta'))$('#l-cerrar').click();else if(actual>=0)cerrar();}
+    if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)&&!/BUTTON|A|INPUT/.test(document.activeElement.tagName)){
+      interactuo=true;const d=rad(6);
+      if(e.key==='ArrowLeft')lc.yawObject.rotation.y+=d;if(e.key==='ArrowRight')lc.yawObject.rotation.y-=d;
+      if(e.key==='ArrowUp')lc.pitchObject.rotation.x=Math.min(.9,lc.pitchObject.rotation.x+d);if(e.key==='ArrowDown')lc.pitchObject.rotation.x=Math.max(-.9,lc.pitchObject.rotation.x-d);
+    }
+  });
+  ['pointerdown','wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{interactuo=true;tween=null},{passive:true}));
+  // Giroscopio opcional
+  if(movil&&matchMedia('(pointer:coarse)').matches&&'DeviceOrientationEvent' in window){
+    const b=$('#b-giro');b.hidden=false;
+    b.onclick=async()=>{
+      const on=b.getAttribute('aria-pressed')!=='true';
+      if(on&&typeof DeviceOrientationEvent.requestPermission==='function'){
+        try{const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')return}catch(e){return}
+      }
+      b.setAttribute('aria-pressed',on);lc.data.magicWindowTrackingEnabled=on;lc.updateMagicWindowOrientation&&lc.updateMagicWindowOrientation();
+      if(lc.data.magicWindowTrackingEnabled!==on)$('a-scene [camera]').setAttribute('look-controls','magicWindowTrackingEnabled',on);
+    };
+  }
+  // Entrada
+  $('#entrar').onclick=()=>{
+    const fog=$('#niebla'),mesh=()=>fog.getObject3D('mesh');
+    $('#intro').classList.add('fuera');
+    const t0=performance.now(),dur=reducir?10:2600;
+    (function f(){const k=Math.min(1,(performance.now()-t0)/dur);const m=mesh();if(m)m.material.opacity=1-k*k*(3-2*k);
+      if(k<1)requestAnimationFrame(f);else{fog.setAttribute('visible',false);ready=true;}})();
+    setTimeout(()=>{ready=true},reducir?0:900);
+    setTimeout(()=>{$('#pista').style.opacity=0},9000);
+    irA(0,rad(9),reducir?1:2400);
+    $('#chips .chip').focus({preventScroll:true});
+  };
+}
+
+/* ---------- Arranque ---------- */
+function iniciar(){
+  scene=$('a-scene');
+  construir();eventos();
+  const cam=$('a-scene [camera]');
+  const lista=()=>{lc=cam.components['look-controls'];lc.pitchObject.rotation.x=rad(2);requestAnimationFrame(paso)};
+  if(cam.components&&cam.components['look-controls'])lista();else cam.addEventListener('loaded',lista);
+  if(new URLSearchParams(location.search).has('lista'))$('#lista').classList.add('abierta');
+  if(!window.WebGLRenderingContext)$('#lista').classList.add('abierta');
+}
+if(document.querySelector('a-scene').hasLoaded)iniciar();else document.querySelector('a-scene').addEventListener('loaded',iniciar);
+</script>
+</body>
+</html>
