@@ -1,0 +1,53 @@
+// Tipos mínimos de lo que la landing usa de A-Frame (que se carga como script de la página).
+import type { DetailedHTMLProps, HTMLAttributes } from "react";
+
+export interface Vec3 {
+  x: number;
+  y: number;
+  z: number;
+  set(x: number, y: number, z: number): Vec3;
+  multiplyScalar(n: number): Vec3;
+  project(camara: unknown): Vec3;
+}
+
+export interface AFrame {
+  components: Record<string, unknown>;
+  registerComponent(nombre: string, definicion: object): void;
+  THREE: { Vector3: new () => Vec3 };
+}
+
+export interface LookControls {
+  yawObject: { rotation: { y: number } };
+  pitchObject: { rotation: { x: number } };
+  data: { magicWindowTrackingEnabled: boolean };
+  updateMagicWindowOrientation?: () => void;
+}
+
+export interface AEntity extends HTMLElement {
+  hasLoaded?: boolean;
+  components?: Record<string, unknown>;
+  getObject3D(nombre: string): { material: { opacity: number } } | undefined;
+}
+
+export interface AScene extends AEntity {
+  camera?: { updateMatrixWorld(): void };
+}
+
+type PropsAFrame = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> &
+  Record<string, unknown>;
+
+declare global {
+  interface Window {
+    AFRAME?: AFrame;
+  }
+}
+
+declare module "react" {
+  namespace JSX {
+    interface IntrinsicElements {
+      "a-scene": PropsAFrame;
+      "a-sky": PropsAFrame;
+      "a-entity": PropsAFrame;
+    }
+  }
+}

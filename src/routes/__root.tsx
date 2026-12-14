@@ -80,11 +80,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "ARAI" },
-      { name: "description", content: "ARAI" },
+      {
+        name: "description",
+        content: "Producción audiovisual y experiencias inmersivas del Iberá.",
+      },
       { property: "og:title", content: "ARAI" },
-      { property: "og:description", content: "ARAI" },
+      {
+        property: "og:description",
+        content: "Producción audiovisual y experiencias inmersivas del Iberá.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

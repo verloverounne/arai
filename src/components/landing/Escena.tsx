@@ -1,0 +1,161 @@
+// Escena A-Frame: el cielo, la niebla de entrada y la cámara. Solo se monta en el navegador.
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
+
+import { crearCamara, type Camara } from "@/aframe/camara";
+import { cargarAFrame } from "@/aframe/cargar";
+import { registrarComponentes } from "@/aframe/componentes";
+import { estado, rad } from "@/aframe/estado";
+import type { AEntity, AScene, LookControls } from "@/aframe/tipos";
+
+export interface EscenaApi {
+  /** Disipa la niebla y sube la cámara. */
+  entrar(): void;
+  irA(yaw: number, pitch: number, ms?: number): void;
+  mirar(i: number, conPanel?: boolean): void;
+  girarConTecla(tecla: string): void;
+  soltar(): void;
+  giroscopio(activo: boolean): void;
+}
+
+interface Props {
+  ref: Ref<EscenaApi>;
+  /** La persona ya tocó "Entrar al cielo". */
+  entro: boolean;
+}
+
+export function Escena({ ref, entro }: Props) {
+  const [aframeListo, setAframeListo] = useState(false);
+  const [cargada, setCargada] = useState(false);
+  const escena = useRef<HTMLElement>(null);
+  const camara = useRef<Camara | null>(null);
+  const yaEntro = useRef(false);
+
+  // Entrada: la niebla se disipa y la cámara sube hacia las nubes. Corre una sola vez.
+  const entrada = useCallback(() => {
+    if (yaEntro.current || !camara.current) return;
+    yaEntro.current = true;
+    const niebla = escena.current?.querySelector<AEntity>("#niebla");
+    const t0 = performance.now();
+    const dur = estado.reducir ? 10 : 2600;
+    const disipar = () => {
+      const k = Math.min(1, (performance.now() - t0) / dur);
+      const malla = niebla?.getObject3D("mesh");
+      if (malla) malla.material.opacity = 1 - k * k * (3 - 2 * k);
+      if (k < 1) requestAnimationFrame(disipar);
+      else {
+        niebla?.setAttribute("visible", "false");
+        estado.ready = true;
+      }
+    };
+    disipar();
+    setTimeout(
+      () => {
+        estado.ready = true;
+      },
+      estado.reducir ? 0 : 900,
+    );
+    camara.current.irA(0, rad(9), estado.reducir ? 1 : 2400);
+  }, []);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      entrar: entrada,
+      irA: (yaw, pitch, ms) => camara.current?.irA(yaw, pitch, ms),
+      mirar: (i, conPanel) => camara.current?.mirar(i, conPanel),
+      girarConTecla: (tecla) => camara.current?.girarConTecla(tecla),
+      soltar: () => camara.current?.soltar(),
+      giroscopio: (activo) => {
+        const lc = camara.current?.lc;
+        if (!lc) return;
+        lc.data.magicWindowTrackingEnabled = activo;
+        lc.updateMagicWindowOrientation?.();
+        if (lc.data.magicWindowTrackingEnabled !== activo) {
+          escena.current
+            ?.querySelector("[camera]")
+            ?.setAttribute("look-controls", `magicWindowTrackingEnabled:${activo}`);
+        }
+      },
+    }),
+    [entrada],
+  );
+
+  // 1. Esperar el script de A-Frame y registrar los componentes antes de montar la escena.
+  useEffect(() => {
+    let vivo = true;
+    cargarAFrame()
+      .then((AFRAME) => {
+        if (!vivo) return;
+        registrarComponentes(AFRAME);
+        setAframeListo(true);
+      })
+      .catch((error: unknown) => console.error(error));
+    return () => {
+      vivo = false;
+    };
+  }, []);
+
+  // 2. Cuando la escena termina de cargar, tomar el control de la cámara.
+  useEffect(() => {
+    const scene = escena.current as AScene | null;
+    if (!aframeListo || !scene) return;
+    let cam: AEntity | null = null;
+
+    const lista = () => {
+      const lc = cam?.components?.["look-controls"] as LookControls | undefined;
+      if (!lc) return;
+      lc.pitchObject.rotation.x = rad(2);
+      camara.current = crearCamara(lc);
+      camara.current.arrancar();
+      setCargada(true);
+    };
+    const iniciar = () => {
+      cam = scene.querySelector<AEntity>("[camera]");
+      if (!cam) return;
+      if (cam.components?.["look-controls"]) lista();
+      else cam.addEventListener("loaded", lista, { once: true });
+    };
+
+    if (scene.hasLoaded) iniciar();
+    else scene.addEventListener("loaded", iniciar, { once: true });
+
+    return () => {
+      scene.removeEventListener("loaded", iniciar);
+      cam?.removeEventListener("loaded", lista);
+      camara.current?.parar();
+      camara.current = null;
+    };
+  }, [aframeListo]);
+
+  // Si la persona entró antes de que la escena terminara de cargar, la entrada corre al cargar.
+  useEffect(() => {
+    if (entro && cargada) entrada();
+  }, [entro, cargada, entrada]);
+
+  if (!aframeListo) return null;
+
+  return (
+    <a-scene
+      ref={escena}
+      loading-screen="enabled:false"
+      vr-mode-ui="enabled:false"
+      device-orientation-permission-ui="enabled:false"
+      renderer="antialias:false;colorManagement:true"
+      nubes=""
+    >
+      <a-sky id="cielo" radius="500" rotation="0 -90 0" arai-sky="" />
+      <a-sky
+        id="niebla"
+        radius="480"
+        rotation="0 -90 0"
+        material="shader:flat;transparent:true;opacity:1;src:/assets/niebla-2048.jpg"
+      />
+      <a-entity
+        camera="fov:72"
+        look-controls="magicWindowTrackingEnabled:false;reverseMouseDrag:false;touchEnabled:true"
+        wasd-controls="enabled:false"
+        position="0 1.6 0"
+      />
+    </a-scene>
+  );
+}

@@ -30,4 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project architecture
-- Keep the single presentation page at `src/routes/index.tsx`; no app-owned server logic or persistence is needed.
+- Keep the single landing page at `src/routes/index.tsx`; no app-owned server logic or persistence is needed.
+- The landing lives in `src/components/landing/`, its content in `src/data/servicios.ts` and `src/config/contacto.ts`; edit copy and contact details there, not in components.
+- A-Frame loads as a page script from the route `head()`, never from npm; everything that touches it lives in `src/aframe/` and its components are registered once in `src/aframe/componentes.ts`, so the scene never runs on the server.
+- Per-frame scene state (camera, cloud anchors) lives in `src/aframe/estado.ts`, outside React, so animation does not re-render the page.
+- Landing styles are the prototype's CSS in `src/landing.css` (IDs and classes, not Tailwind utilities) to keep the look identical to `docs/prototipo/index.html`; `docs/` and `public/assets/` are read-only references.
