@@ -14,16 +14,16 @@ export interface EscenaApi {
   mirar(i: number, conPanel?: boolean): void;
   girarConTecla(tecla: string): void;
   soltar(): void;
-  giroscopio(activo: boolean): void;
 }
 
 interface Props {
   ref: Ref<EscenaApi>;
   /** La persona ya tocó "Entrar al cielo". */
   entro: boolean;
+  giroActivo: boolean;
 }
 
-export function Escena({ ref, entro }: Props) {
+export function Escena({ ref, entro, giroActivo }: Props) {
   const [aframeListo, setAframeListo] = useState(false);
   const [cargada, setCargada] = useState(false);
   const escena = useRef<HTMLElement>(null);
@@ -65,17 +65,6 @@ export function Escena({ ref, entro }: Props) {
       mirar: (i, conPanel) => camara.current?.mirar(i, conPanel),
       girarConTecla: (tecla) => camara.current?.girarConTecla(tecla),
       soltar: () => camara.current?.soltar(),
-      giroscopio: (activo) => {
-        const lc = camara.current?.lc;
-        if (!lc) return;
-        lc.data.magicWindowTrackingEnabled = activo;
-        lc.updateMagicWindowOrientation?.();
-        if (lc.data.magicWindowTrackingEnabled !== activo) {
-          escena.current
-            ?.querySelector("[camera]")
-            ?.setAttribute("look-controls", `magicWindowTrackingEnabled:${activo}`);
-        }
-      },
     }),
     [entrada],
   );
@@ -131,6 +120,24 @@ export function Escena({ ref, entro }: Props) {
   useEffect(() => {
     if (entro && cargada) entrada();
   }, [entro, cargada, entrada]);
+
+  // Conservar el permiso aunque llegue antes que A-Frame o antes que la cámara.
+  useEffect(() => {
+    const scene = escena.current as AScene | null;
+    if (!cargada || !scene) return;
+    scene
+      .querySelector("[camera]")
+      ?.setAttribute(
+        "look-controls",
+        `magicWindowTrackingEnabled:${giroActivo};reverseMouseDrag:false;touchEnabled:true`,
+      );
+    if (giroActivo) {
+      const permiso = scene.components?.["device-orientation-permission-ui"] as
+        { permissionGranted?: boolean } | undefined;
+      if (permiso) permiso.permissionGranted = true;
+      scene.dispatchEvent(new CustomEvent("deviceorientationpermissiongranted"));
+    }
+  }, [cargada, giroActivo]);
 
   if (!aframeListo) return null;
 

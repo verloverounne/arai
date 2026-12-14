@@ -3,7 +3,8 @@ import { ClientOnly } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
-import { esMovil, estado, rad } from "@/aframe/estado";
+import { estado, rad } from "@/aframe/estado";
+import { solicitarGiroscopio } from "@/aframe/giroscopio";
 import { SERVICIOS } from "@/data/servicios";
 
 import { BarraSuperior } from "./BarraSuperior";
@@ -31,7 +32,6 @@ export function Landing() {
   const [listaAbierta, setListaAbierta] = useState(false);
   const [introFuera, setIntroFuera] = useState(false);
   const [pistaOculta, setPistaOculta] = useState(false);
-  const [giroDisponible, setGiroDisponible] = useState(false);
   const [giroActivo, setGiroActivo] = useState(false);
 
   const abrir = useCallback((i: number) => {
@@ -64,26 +64,12 @@ export function Landing() {
   }, []);
 
   const entrar = () => {
+    // Pedirlo antes de cualquier espera, mientras sigue vigente el gesto del usuario.
+    void solicitarGiroscopio().then(setGiroActivo);
     setIntroFuera(true);
     escena.current?.entrar();
     setTimeout(() => setPistaOculta(true), 9000);
     enfocar(document.querySelector("#chips .chip"));
-  };
-
-  const alternarGiro = async () => {
-    const activo = !giroActivo;
-    const permiso = window.DeviceOrientationEvent as unknown as {
-      requestPermission?: () => Promise<string>;
-    };
-    if (activo && typeof permiso.requestPermission === "function") {
-      try {
-        if ((await permiso.requestPermission()) !== "granted") return;
-      } catch {
-        return;
-      }
-    }
-    setGiroActivo(activo);
-    escena.current?.giroscopio(activo);
   };
 
   useEffect(() => {
@@ -95,10 +81,6 @@ export function Landing() {
       listaRef.current = true;
       setListaAbierta(true);
     }
-
-    setGiroDisponible(
-      esMovil() && matchMedia("(pointer:coarse)").matches && "DeviceOrientationEvent" in window,
-    );
 
     const alTeclear = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -132,20 +114,17 @@ export function Landing() {
       <IsotipoSimbolo />
 
       <ClientOnly fallback={null}>
-        <Escena ref={escena} entro={introFuera} />
+        <Escena ref={escena} entro={introFuera} giroActivo={giroActivo} />
       </ClientOnly>
 
       <Nubes actual={actual} onAbrir={abrir} />
 
       <div id="hud">
         <BarraSuperior
-          giroDisponible={giroDisponible}
-          giroActivo={giroActivo}
           onMarca={() => {
             cerrar();
             escena.current?.irA(0, rad(9));
           }}
-          onGiro={alternarGiro}
           onLista={abrirLista}
           onContacto={() => abrir(0)}
         />
