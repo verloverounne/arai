@@ -21,7 +21,7 @@ export function BarraSuperior({
           onMarca();
         }}
       >
-        <img src="/assets/arai-logo-horizontal-blanco.png" alt="ARAI" width={140} height={38} />
+        <img src="/assets/arai-logo-horizontal-blanco.png" alt="ARAI" width={1400} height={384} />
       </a>
       <div id="acciones">
         <button type="button" className="btn" id="b-lista" onClick={onLista}>

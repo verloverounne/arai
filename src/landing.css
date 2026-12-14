@@ -17,7 +17,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #hud>*{pointer-events:auto}
 @media(max-width:700px){#b-lista .l{display:none}}
 #marca{position:absolute;left:clamp(14px,3vw,32px);top:clamp(12px,2.4vw,24px);display:block}
-#marca img{height:clamp(30px,4.4vw,44px);display:block}
+#marca img{width:auto;height:clamp(30px,4.4vw,44px);display:block}
 #acciones{position:absolute;right:clamp(12px,3vw,32px);top:clamp(12px,2.4vw,24px);display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(38,34,77,.75);backdrop-filter:blur(14px);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff}
 .btn:hover,.btn:focus{color:var(--menta);border-color:var(--menta);box-shadow:0 0 14px rgba(255,248,59,.45)}
