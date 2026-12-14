@@ -3,6 +3,7 @@ export interface Servicio {
   id: string;
   cat: string;
   nube: string;
+  imagen: string;
   az: number;
   el: number;
   big?: boolean;
@@ -15,6 +16,7 @@ export const SERVICIOS: Servicio[] = [
     id: "arai",
     cat: "Quiénes somos",
     nube: "ARAI",
+    imagen: "/assets/nubes/nube-1.png",
     az: 0,
     el: 27,
     big: true,
@@ -30,6 +32,7 @@ export const SERVICIOS: Servicio[] = [
     id: "audiovisual",
     cat: "Servicio 1",
     nube: "Producción audiovisual",
+    imagen: "/assets/nubes/nube-2.png",
     az: -45,
     el: 20,
     bajada:
@@ -44,6 +47,7 @@ export const SERVICIOS: Servicio[] = [
     id: "360",
     cat: "Servicio 2",
     nube: "Recorridos 360° y VR",
+    imagen: "/assets/nubes/nube-3.png",
     az: 45,
     el: 25,
     bajada:
@@ -58,6 +62,7 @@ export const SERVICIOS: Servicio[] = [
     id: "ra",
     cat: "Servicio 3",
     nube: "Realidad aumentada",
+    imagen: "/assets/nubes/nube-4.png",
     az: -95,
     el: 31,
     bajada:
@@ -72,6 +77,7 @@ export const SERVICIOS: Servicio[] = [
     id: "ludico",
     cat: "Servicio 4",
     nube: "Webs lúdicas y juegos serios",
+    imagen: "/assets/nubes/nube-5.png",
     az: 95,
     el: 18,
     bajada:
@@ -86,6 +92,7 @@ export const SERVICIOS: Servicio[] = [
     id: "internet",
     cat: "Servicio 5",
     nube: "Internet para eventos",
+    imagen: "/assets/nubes/nube-6.png",
     az: 180,
     el: 26,
     bajada:

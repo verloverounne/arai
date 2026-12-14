@@ -14,7 +14,7 @@ export function Intro({ fuera, onEntrar }: Props) {
           experiencias para recorrer el territorio.
         </p>
         <button type="button" className="btn" id="entrar" onClick={onEntrar}>
-          Entrar al cielo
+          Andar por las nubes
         </button>
         <small>Funciona mejor con el celular en vertical o con una compu</small>
       </div>

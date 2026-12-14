@@ -19,15 +19,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 #marca{position:absolute;left:clamp(14px,3vw,32px);top:clamp(12px,2.4vw,24px);display:block}
 #marca img{height:clamp(30px,4.4vw,44px);display:block}
 #acciones{position:absolute;right:clamp(12px,3vw,32px);top:clamp(12px,2.4vw,24px);display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.85);background:rgba(38,34,77,.55);backdrop-filter:blur(6px);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff}
-.btn:hover{background:rgba(38,34,77,.85)}
-.btn.primario{background:var(--menta);color:var(--noche);border-color:var(--menta);font-weight:700}
-.btn.primario:hover{background:#fff;border-color:#fff}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(38,34,77,.75);backdrop-filter:blur(14px);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff}
+.btn:hover,.btn:focus-visible{color:var(--menta);border-color:var(--menta)}
 #pista{font-weight:700;position:absolute;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:8px 14px;border-radius:999px;background:rgba(38,34,77,.55);transition:opacity .6s;white-space:nowrap}
-#chips{position:absolute;left:0;right:0;bottom:0;padding:10px clamp(10px,3vw,32px) calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(to top,rgba(38,34,77,.78),rgba(38,34,77,0))}
+#chips{position:absolute;left:0;right:0;bottom:0;padding:10px clamp(10px,3vw,32px) calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:none}
 #chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);background:rgba(38,34,77,.6);backdrop-filter:blur(6px);font-family:var(--mono);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
-.chip[aria-current="true"]{background:#fff;color:var(--noche);border-color:#fff}
+.chip{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(38,34,77,.75);backdrop-filter:blur(14px);color:#fff;font-family:var(--mono);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.chip:hover,.chip:focus-visible,.chip[aria-current="true"]{color:var(--menta);border-color:var(--menta)}
 @media(min-width:900px){#chips{justify-content:center}.arai.panel #chips{right:min(440px,100%);justify-content:flex-start}}
 
 /* Nubes ancladas */
@@ -35,16 +33,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 .anchor{position:absolute;left:0;top:0;will-change:transform;opacity:0;transition:opacity .5s}
 .anchor.on{opacity:1}
 .nube{pointer-events:auto;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;width:var(--w,190px);transform:translate(-50%,-50%);animation:flota 7s ease-in-out infinite;animation-delay:var(--d,0s)}
-.nube::before{content:"";position:absolute;left:50%;top:38%;width:130%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.6);background:radial-gradient(closest-side,rgba(255,255,255,.26),rgba(255,255,255,0));opacity:0;transition:opacity .35s,transform .45s}
-.nube svg{width:100%;height:auto;display:block;position:relative;fill:#fff;transition:fill .25s,transform .35s;filter:drop-shadow(0 2px 10px rgba(20,32,221,.35))}
+.nube::before{content:"";position:absolute;left:50%;top:38%;width:130%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.6);background:radial-gradient(closest-side,rgba(5,251,164,.35),rgba(5,251,164,0));opacity:0;transition:opacity .35s,transform .45s}
+.nube-imagen{position:relative;display:block;width:100%;transition:transform .35s}
+.nube-imagen img{display:block;width:100%;height:auto}
+.nube svg{position:absolute;left:50%;top:50%;width:var(--iso-ancho,34%);height:auto;transform:translate(-50%,-50%);fill:var(--azul);transition:fill .25s}
 .nube .et{position:relative;font-family:var(--mono);font-weight:800;font-size:clamp(12px,1.25vw,14px);letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.25;max-width:100%;text-shadow:0 1px 8px rgba(20,32,221,.7)}
-.nube:hover::before,.nube.sel::before{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.nube:hover svg,.nube.sel svg{fill:var(--menta);transform:scale(1.06)}
+.nube:hover::before,.nube:focus::before,.nube.sel::before{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.nube:hover .nube-imagen,.nube:focus .nube-imagen{transform:scale(1.06)}
+.nube.sel svg{fill:var(--noche)}
 .nube.big{--w:min(280px,34vw)}
 @keyframes flota{0%,100%{translate:0 -6px}50%{translate:0 6px}}
 @media(max-width:700px){.nube{--w:130px}.nube.big{--w:180px}}
 .rm *{animation:none!important}
-@media(prefers-reduced-motion:reduce){.nube{animation:none}.anchor{transition:none}}
+@media(prefers-reduced-motion:reduce){.nube{animation:none}.anchor,.nube-imagen,.nube svg,.nube::before{transition:none}.nube:hover .nube-imagen,.nube:focus .nube-imagen{transform:none}}
 
 /* Panel */
 #panel{position:fixed;z-index:8;right:0;top:0;bottom:0;width:min(440px,100%);background:rgba(38,34,77,.94);backdrop-filter:blur(10px);padding:clamp(20px,3vw,36px);padding-bottom:calc(24px + env(safe-area-inset-bottom));overflow:auto;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:16px;border-left:1.5px solid rgba(255,255,255,.25)}
@@ -58,7 +59,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #panel .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 #panel .nav{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.2)}
 #cerrar{align-self:flex-end;min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);background:transparent;font-size:22px;line-height:1}
-@media(max-width:700px){#acciones .btn{min-height:40px;padding:0 12px;font-size:11px}#panel{top:auto;height:min(58vh,480px);width:100%;border-left:0;border-top:1.5px solid rgba(255,255,255,.25);border-radius:20px 20px 0 0;transform:translateY(105%)}#panel.abierto{transform:none}}
+@media(max-width:700px){#acciones .btn{min-height:44px;padding:0 12px;font-size:11px}#panel{top:auto;height:min(58vh,480px);width:100%;border-left:0;border-top:1.5px solid rgba(255,255,255,.25);border-radius:20px 20px 0 0;transform:translateY(105%)}#panel.abierto{transform:none}}
 
 /* Intro */
 #intro{position:fixed;inset:0;z-index:9;display:grid;place-items:center;text-align:center;padding:24px;color:var(--noche);transition:opacity 1.6s ease;background:radial-gradient(closest-side,rgba(249,249,250,.86),rgba(249,249,250,0))}
@@ -66,8 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #intro .caja{display:grid;gap:18px;justify-items:center;max-width:520px}
 #intro img{width:min(240px,56vw);height:auto}
 #intro p{margin:0;font-size:clamp(17px,2.4vw,20px);line-height:1.45;font-weight:500}
-#intro .btn{background:var(--noche);border-color:var(--noche);color:#fff;font-size:14px;padding:0 26px;min-height:52px}
-#intro .btn:hover{background:var(--indigo);border-color:var(--indigo)}
+#intro .btn{font-size:14px;padding:0 26px;min-height:52px}
 #intro small{font-weight:700;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
 
 /* Lista alternativa */
@@ -80,8 +80,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #lista h2{margin:0;font-family:var(--mono);font-weight:800;font-size:22px}
 #lista p{margin:0;font-size:17px;line-height:1.5}
 #lista ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:16px}
-#lista .btn{background:var(--noche);border-color:var(--noche);color:#fff;width:fit-content}
-#lista .btn.primario{background:var(--azul);border-color:var(--azul);color:#fff}
+#lista .btn{width:fit-content}
 #lista .cerrar{position:sticky;top:0;justify-self:end}
 
 /* Ajustes para que el reinicio de estilos de Tailwind no cambie el aspecto del prototipo */

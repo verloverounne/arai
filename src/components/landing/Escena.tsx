@@ -18,7 +18,7 @@ export interface EscenaApi {
 
 interface Props {
   ref: Ref<EscenaApi>;
-  /** La persona ya tocó "Entrar al cielo". */
+  /** La persona ya tocó "Andar por las nubes". */
   entro: boolean;
   giroActivo: boolean;
 }

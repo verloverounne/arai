@@ -35,4 +35,5 @@ use the editor.
 - A-Frame loads as a page script from the route `head()`, never from npm; everything that touches it lives in `src/aframe/` and its components are registered once in `src/aframe/componentes.ts`, so the scene never runs on the server.
 - Per-frame scene state (camera, cloud anchors) lives in `src/aframe/estado.ts`, outside React, so animation does not re-render the page.
 - Request orientation permission through `src/aframe/giroscopio.ts` from the entry gesture and pass its result to the scene as state; this preserves browser gesture requirements and permissions granted before A-Frame finishes loading.
-- Landing styles are the prototype's CSS in `src/landing.css` (IDs and classes, not Tailwind utilities) to keep the look identical to `docs/prototipo/index.html`; `docs/` and `public/assets/` are read-only references.
+- Landing styles stay in `src/landing.css` (IDs and classes, not Tailwind utilities) to preserve the prototype and requested visual refinements; `docs/` and existing `public/assets/` files are read-only references.
+- Cloud images are declared by each service's `imagen` field and stored at `/assets/nubes/`; render them decoratively below an overlaid isotipo without changing the scene's anchors or dimensions.

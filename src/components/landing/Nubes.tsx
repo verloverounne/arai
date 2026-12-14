@@ -26,12 +26,15 @@ export function Nubes({ actual, onAbrir }: Props) {
             className={`nube${s.big ? " big" : ""}${i === actual ? " sel" : ""}`}
             tabIndex={-1}
             aria-hidden="true"
-            style={{ "--d": `${-i * 1.3}s` } as CSSProperties}
+            style={{ "--d": `${-i * 1.3}s`, "--iso-ancho": i < 3 ? "34%" : "26%" } as CSSProperties}
             onClick={() => onAbrir(i)}
           >
-            <svg viewBox="0 0 150 78">
-              <use href="#iso" />
-            </svg>
+            <span className="nube-imagen">
+              <img src={s.imagen} alt="" loading="eager" />
+              <svg viewBox="0 0 150 78" aria-hidden="true">
+                <use href="#iso" />
+              </svg>
+            </span>
             <span className="et">{s.nube}</span>
           </button>
         </div>

@@ -18,7 +18,7 @@ export function Lista({ abierta, onCerrar }: Props) {
     >
       <div className="in">
         <button type="button" className="btn cerrar" id="l-cerrar" onClick={onCerrar}>
-          Volver al cielo
+          Volver a las nubes
         </button>
         <h1>ARAI</h1>
         <p className="lead" id="l-lead">
