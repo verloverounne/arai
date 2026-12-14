@@ -37,3 +37,4 @@ use the editor.
 - Request orientation permission through `src/aframe/giroscopio.ts` from the entry gesture and pass its result to the scene as state; this preserves browser gesture requirements and permissions granted before A-Frame finishes loading.
 - Landing styles stay in `src/landing.css` (IDs and classes, not Tailwind utilities) to preserve the prototype and requested visual refinements; `docs/` and existing `public/assets/` files are read-only references.
 - Cloud images are declared by each service's `imagen` field and stored at `/assets/nubes/`; render them decoratively below an overlaid isotipo without changing the scene's anchors or dimensions.
+- The isotipo symbol and frosted-glass mask share the same geometry in `IsotipoSimbolo`; clip the veil, backdrop blur and grain to that mask to preserve the original shape. The resplandor token is exclusively for glow shadows and radial gradients.

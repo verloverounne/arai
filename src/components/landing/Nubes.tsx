@@ -4,6 +4,8 @@ import type { CSSProperties } from "react";
 import { estado } from "@/aframe/estado";
 import { SERVICIOS } from "@/data/servicios";
 
+import { ISOTIPO_MASCARA } from "./IsotipoSimbolo";
+
 interface Props {
   actual: number;
   onAbrir(i: number): void;
@@ -31,9 +33,11 @@ export function Nubes({ actual, onAbrir }: Props) {
           >
             <span className="nube-imagen">
               <img src={s.imagen} alt="" loading="eager" />
-              <svg viewBox="0 0 150 78" aria-hidden="true">
-                <use href="#iso" />
-              </svg>
+              <span
+                className="isotipo-vidrio"
+                aria-hidden="true"
+                style={{ maskImage: ISOTIPO_MASCARA, WebkitMaskImage: ISOTIPO_MASCARA }}
+              />
             </span>
             <span className="et">{s.nube}</span>
           </button>
