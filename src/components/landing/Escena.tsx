@@ -151,10 +151,10 @@ export function Escena({ ref, entro, giroActivo }: Props) {
       renderer="antialias:false;colorManagement:true"
       nubes=""
     >
-      <a-sky id="cielo" radius="1500" rotation="0 -90 0" arai-sky="" />
+      <a-sky id="cielo" radius="3000" rotation="0 -90 0" arai-sky="" />
       <a-sky
         id="niebla"
-        radius="1200"
+        radius="2400"
         rotation="0 -90 0"
         material={`shader:flat;transparent:true;blending:multiply;color:${tinteNiebla(NIEBLA_OPACIDAD)}`}
         arai-niebla=""

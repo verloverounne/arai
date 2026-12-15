@@ -41,5 +41,6 @@ use the editor.
 - Preserve the header logo's intrinsic aspect ratio with accurate image dimensions and automatic width when CSS sets its height, avoiding distortion at any viewport.
 - The isotipo symbol and frosted-glass mask share the same geometry in `IsotipoSimbolo`; clip the veil, backdrop blur and grain to that mask to preserve the original shape. The resplandor token is exclusively for glow shadows and radial gradients.
 - Cloud sky positions live in `estado.posiciones` (seeded from `servicios.ts`) and every reader (projection, camera `mirar`, dragging) uses them, so a dragged cloud and its chip stay in sync; drag maths and the tap-vs-drag threshold live in `src/aframe/nubes.ts`.
-- The entry fog is a plain white veil with no texture, so nothing tints the user's sky images.
+- The entry fog is a textureless sphere blended in multiply mode; its tint and opacity live in `src/aframe/niebla.ts` and it fades by moving the tint toward white, because multiply needs premultiplied alpha and ignores plain opacity.
+- Panel visibility is its own state in `Landing.tsx`, separate from the selected service, so a chip can turn the camera first and show the card after a short wait.
 - The service card content lives in `src/components/landing/Ficha.tsx` and is rendered by both the cloud panel and the list view, so both always show the same card.
