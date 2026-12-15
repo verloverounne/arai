@@ -78,7 +78,7 @@ export function Nubes({ actual, onAbrir }: Props) {
         >
           <button
             type="button"
-            className={`nube${s.big ? " big" : ""}${i === actual ? " sel" : ""}${i === arrastrada ? " arrastrando" : ""}`}
+            className={`nube${s.big ? " big" : ""}${s.id === "arai" ? " marca" : ""}${i === actual ? " sel" : ""}${i === arrastrada ? " arrastrando" : ""}`}
             tabIndex={-1}
             aria-hidden="true"
             style={{ "--d": `${-i * 1.3}s`, "--iso-ancho": i < 3 ? "34%" : "26%" } as CSSProperties}
