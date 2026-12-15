@@ -1,5 +1,6 @@
 // Componentes A-Frame de la landing. Se registran una sola vez, antes de montar la escena.
 import { SERVICIOS } from "@/data/servicios";
+import { imagenBruma } from "./cielo";
 import { esMovil, estado, rad } from "./estado";
 import { oscilacion } from "./nubes";
 import type { AEntity, AFrame, AScene, Vec3 } from "./tipos";
@@ -22,6 +23,19 @@ export function registrarComponentes(AFRAME: AFrame) {
       this.el.setAttribute("material", {
         shader: "flat",
         src: esMovil() ? "/assets/cielo-azul-2048.jpg" : "/assets/cielo-azul-4096.jpg",
+      } as unknown as string);
+    },
+  });
+
+  // Bruma: una franja blanca y difusa sobre la unión de la imagen del cielo.
+  AFRAME.registerComponent("arai-bruma", {
+    init(this: ComponenteCielo) {
+      this.el.setAttribute("material", {
+        shader: "flat",
+        side: "back",
+        transparent: true,
+        depthWrite: false,
+        src: imagenBruma(),
       } as unknown as string);
     },
   });

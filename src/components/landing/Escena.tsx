@@ -4,6 +4,7 @@ import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref
 import { crearCamara, type Camara } from "@/aframe/camara";
 import { cargarAFrame } from "@/aframe/cargar";
 import {
+  BRUMA_ANCHO,
   CRECIMIENTO_MS,
   ESCALA_INICIAL,
   RADIO_CIELO,
@@ -175,6 +176,13 @@ export function Escena({ ref, entro, giroActivo }: Props) {
         scale={`${-ESCALA_INICIAL} ${ESCALA_INICIAL} ${ESCALA_INICIAL}`}
         rotation="0 -90 0"
         arai-sky=""
+      />
+      {/* La unión de la imagen queda detrás del punto de vista inicial (fi = 90°). */}
+      <a-entity
+        id="bruma"
+        geometry={`primitive:sphere;radius:400;segmentsWidth:32;segmentsHeight:24;phiStart:${90 - BRUMA_ANCHO / 2};phiLength:${BRUMA_ANCHO}`}
+        position="0 1.6 0"
+        arai-bruma=""
       />
       <a-sky
         id="niebla"

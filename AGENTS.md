@@ -44,4 +44,5 @@ use the editor.
 - The entry fog is a textureless sphere blended in multiply mode; its tint and opacity live in `src/aframe/niebla.ts` and it fades by moving the tint toward white, because multiply needs premultiplied alpha and ignores plain opacity.
 - Panel visibility is its own state in `Landing.tsx`, separate from the selected service, so a chip can turn the camera first and show the card after a short wait.
 - Sky sphere radius, viewpoint height and entry growth live in `src/aframe/cielo.ts`; raise the viewpoint by lowering the sphere, not the camera, so cloud projection and dragging stay untouched, and keep the fog sphere smaller than the sky at its starting scale and keep the sphere's negative X scale, which A-Frame uses to show the image from inside.
+- The sky image's seam sits behind the starting view and is hidden by a white haze strip (`#bruma`) whose width and opacity live in `src/aframe/cielo.ts`; hide the seam there, never by editing the sky images, which the user supplies.
 - The service card content lives in `src/components/landing/Ficha.tsx` and is rendered by both the cloud panel and the list view, so both always show the same card.
