@@ -1,7 +1,7 @@
-// Datos de contacto. WhatsApp confirmado; correo de ejemplo del prototipo.
+// Datos de contacto confirmados por la usuaria.
 export const CONTACTO = {
   whatsapp: "5493794947900",
-  correo: "contacto@arai.example",
+  correo: "info@arai.com.ar",
 };
 
 export const enlaceWhatsApp = (texto: string) =>
