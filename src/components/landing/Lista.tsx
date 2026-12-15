@@ -1,6 +1,9 @@
-// Vista alternativa: todos los servicios como una lista de texto (también en /?lista).
-import { enlaceCorreo, enlaceWhatsApp } from "@/config/contacto";
+// Vista alternativa (también en /?lista): un botón por nube que despliega su misma tarjeta.
+import { useState } from "react";
+
 import { SERVICIOS } from "@/data/servicios";
+
+import { Ficha } from "./Ficha";
 
 interface Props {
   abierta: boolean;
@@ -8,7 +11,7 @@ interface Props {
 }
 
 export function Lista({ abierta, onCerrar }: Props) {
-  const [arai, ...servicios] = SERVICIOS;
+  const [desplegado, setDesplegado] = useState<string | null>(null);
 
   return (
     <section
@@ -22,34 +25,40 @@ export function Lista({ abierta, onCerrar }: Props) {
         </button>
         <h1>ARAI</h1>
         <p className="lead" id="l-lead">
-          {arai?.bajada}
+          {SERVICIOS[0]?.bajada}
         </p>
-        <div id="l-items" style={{ display: "grid", gap: 26 }}>
-          {servicios.map((s) => (
-            <article key={s.id}>
-              <h2>{s.nube}</h2>
-              <p>{s.bajada}</p>
-              <ul>
-                {s.puntos.map((punto) => (
-                  <li key={punto}>{punto}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-            <a
-              className="btn primario"
-              target="_blank"
-              rel="noopener"
-              href={enlaceWhatsApp("Hola ARAI, quiero consultar por sus servicios.")}
-            >
-              Consultar por WhatsApp
-            </a>
-            <a className="btn" href={enlaceCorreo()}>
-              Escribir por correo
-            </a>
-          </div>
-        </div>
+        <ul id="l-items">
+          {SERVICIOS.map((s) => {
+            const abierto = desplegado === s.id;
+            return (
+              <li key={s.id}>
+                <button
+                  type="button"
+                  className="btn item"
+                  id={`l-${s.id}-boton`}
+                  aria-expanded={abierto}
+                  aria-controls={`l-${s.id}-tarjeta`}
+                  onClick={() => setDesplegado(abierto ? null : s.id)}
+                >
+                  <span>{s.nube}</span>
+                  <span className="signo" aria-hidden="true">
+                    {abierto ? "−" : "+"}
+                  </span>
+                </button>
+                {abierto && (
+                  <div
+                    className="tarjeta"
+                    id={`l-${s.id}-tarjeta`}
+                    role="region"
+                    aria-labelledby={`l-${s.id}-boton`}
+                  >
+                    <Ficha servicio={s} prefijo={`l-${s.id}`} />
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
