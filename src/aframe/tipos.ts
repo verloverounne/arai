@@ -8,6 +8,13 @@ export interface Vec3 {
   set(x: number, y: number, z: number): Vec3;
   multiplyScalar(n: number): Vec3;
   project(camara: unknown): Vec3;
+  unproject(camara: unknown): Vec3;
+  sub(otro: Vec3): Vec3;
+}
+
+export interface Camara3D {
+  updateMatrixWorld(): void;
+  getWorldPosition(destino: Vec3): Vec3;
 }
 
 export interface AFrame {
@@ -30,7 +37,7 @@ export interface AEntity extends HTMLElement {
 }
 
 export interface AScene extends AEntity {
-  camera?: { updateMatrixWorld(): void };
+  camera?: Camara3D;
 }
 
 type PropsAFrame = DetailedHTMLProps<HTMLAttributes<HTMLElement>, HTMLElement> &

@@ -1,5 +1,5 @@
-# Resplandores y vidrio esmerilado de ARAI
-- [x] Agregar amarillo exclusivo para resplandores y actualizar halos de nubes y controles.
-- [x] Sustituir isotipos sólidos por vidrio con máscara y grano, conservando forma, tamaño y posición.
-- [x] Revisar las seis nubes en 390px y escritorio, y comprobar el respaldo sin desenfoque.
-- [x] Compilación correcta y 10 tests existentes aprobados, sin cambios en A-Frame, posiciones ni panel.
+# Nubes arrastrables y barra inferior
+- [x] Arrastrar una nube la mueve en el cielo; solo clic sin mover abre el servicio; arrastrar el cielo gira el fondo.
+- [x] Barra de chips desplazable en móviles y pantallas angostas.
+- [x] Niebla más tenue y sin azul sobre los cielos subidos.
+- [x] Verificar en 390 px y escritorio; compilación y tests.

@@ -1,5 +1,4 @@
 // Movimiento de la cámara: giros suaves hacia una nube, giro automático y flechas del teclado.
-import { SERVICIOS } from "@/data/servicios";
 import { estado, rad } from "./estado";
 import type { LookControls } from "./tipos";
 
@@ -42,7 +41,7 @@ export function crearCamara(lc: LookControls) {
     irA,
     /** Gira hacia la nube `i`; con el panel abierto la corre para que no quede tapada. */
     mirar(i: number, conPanel = false) {
-      const s = SERVICIOS[i];
+      const s = estado.posiciones[i];
       if (!s) return;
       const dx = conPanel && innerWidth > 700 ? rad(14) : 0;
       const dp = conPanel && innerWidth <= 700 ? rad(-24) : 0;

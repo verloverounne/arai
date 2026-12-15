@@ -22,17 +22,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(38,34,77,.75);backdrop-filter:blur(14px);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff}
 .btn:hover,.btn:focus{color:var(--menta);border-color:var(--menta);box-shadow:0 0 14px rgba(255,248,59,.45)}
 #pista{font-weight:700;position:absolute;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:8px 14px;border-radius:999px;background:rgba(38,34,77,.55);transition:opacity .6s;white-space:nowrap}
-#chips{position:absolute;left:0;right:0;bottom:0;padding:10px clamp(10px,3vw,32px) calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:none}
+#chips{position:absolute;left:0;right:0;bottom:0;padding:10px clamp(10px,3vw,32px) calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;background:none}
+#chips.mas-izq{mask-image:linear-gradient(to right,transparent,#000 36px)}
+#chips.mas-der{mask-image:linear-gradient(to left,transparent,#000 36px)}
+#chips.mas-izq.mas-der{mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
 #chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(38,34,77,.75);backdrop-filter:blur(14px);color:#fff;font-family:var(--mono);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
 .chip:hover,.chip:focus,.chip[aria-current="true"]{color:var(--menta);border-color:var(--menta);box-shadow:0 0 14px rgba(255,248,59,.45)}
-@media(min-width:900px){#chips{justify-content:center}.arai.panel #chips{right:min(440px,100%);justify-content:flex-start}}
+/* Centrado con márgenes: si los botones no entran, la barra se desplaza sin recortar el primero. */
+@media(min-width:900px){#chips>:first-child{margin-left:auto}#chips>:last-child{margin-right:auto}.arai.panel #chips{right:min(440px,100%)}.arai.panel #chips>:first-child{margin-left:0}}
 
 /* Nubes ancladas */
 #nubes{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
 .anchor{position:absolute;left:0;top:0;will-change:transform;opacity:0;transition:opacity .5s}
 .anchor.on{opacity:1}
-.nube{pointer-events:auto;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;width:var(--w,190px);transform:translate(-50%,-50%);animation:flota 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+.nube{pointer-events:auto;touch-action:none;user-select:none;cursor:grab;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;width:var(--w,190px);transform:translate(-50%,-50%);animation:flota 7s ease-in-out infinite;animation-delay:var(--d,0s)}
 .nube::before{content:"";position:absolute;left:50%;top:38%;width:130%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.6);background:radial-gradient(closest-side,rgba(255,248,59,.55),transparent);opacity:0;transition:opacity .35s,transform .45s}
 .nube-imagen{position:relative;display:block;width:100%;transition:transform .35s}
 .nube-imagen img{display:block;width:100%;height:auto;transform:scale(3);pointer-events:none}
@@ -43,6 +47,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nube:hover .nube-imagen,.nube:focus .nube-imagen{transform:scale(1.06)}
 .nube:hover .isotipo-vidrio,.nube:focus .isotipo-vidrio,.nube.sel .isotipo-vidrio{background:rgba(255,255,255,.3)}
 @supports not ((backdrop-filter:blur(10px)) and (mask-image:linear-gradient(white,white))){.nube .isotipo-vidrio,.nube:hover .isotipo-vidrio,.nube:focus .isotipo-vidrio,.nube.sel .isotipo-vidrio{background:rgba(255,255,255,.35)}}
+.nube.arrastrando{cursor:grabbing}
 .nube.big{--w:min(280px,34vw)}
 @keyframes flota{0%,100%{translate:0 -6px}50%{translate:0 6px}}
 @media(max-width:700px){.nube{--w:130px}.nube.big{--w:180px}}

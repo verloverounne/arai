@@ -1,6 +1,7 @@
 // Componentes A-Frame de la landing. Se registran una sola vez, antes de montar la escena.
 import { SERVICIOS } from "@/data/servicios";
 import { esMovil, estado, rad } from "./estado";
+import { oscilacion } from "./nubes";
 import type { AEntity, AFrame, AScene, Vec3 } from "./tipos";
 
 interface ComponenteCielo {
@@ -34,15 +35,18 @@ export function registrarComponentes(AFRAME: AFrame) {
     tock(this: ComponenteNubes) {
       const cam = this.el.camera;
       if (!cam) return;
+      estado.camara = cam;
       cam.updateMatrixWorld();
       const w = innerWidth;
       const h = innerHeight;
-      SERVICIOS.forEach((s, i) => {
+      const ahora = performance.now();
+      SERVICIOS.forEach((_, i) => {
         const ancla = estado.anclas[i];
-        if (!ancla) return;
-        const ahora = performance.now();
-        const a = rad(s.az + (estado.reducir ? 0 : 3 * Math.sin(ahora / 7000 + i * 1.7)));
-        const e = rad(s.el + (estado.reducir ? 0 : 1.2 * Math.sin(ahora / 5200 + i)));
+        const pos = estado.posiciones[i];
+        if (!ancla || !pos) return;
+        const osc = oscilacion(i, ahora);
+        const a = rad(pos.az + osc.az);
+        const e = rad(pos.el + osc.el);
         this.v
           .set(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e))
           .multiplyScalar(10);
