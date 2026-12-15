@@ -3,6 +3,13 @@ import { useCallback, useEffect, useImperativeHandle, useRef, useState, type Ref
 
 import { crearCamara, type Camara } from "@/aframe/camara";
 import { cargarAFrame } from "@/aframe/cargar";
+import {
+  CRECIMIENTO_MS,
+  ESCALA_INICIAL,
+  RADIO_CIELO,
+  alturaCielo,
+  escalaCielo,
+} from "@/aframe/cielo";
 import { registrarComponentes } from "@/aframe/componentes";
 import { estado, rad } from "@/aframe/estado";
 import { NIEBLA_OPACIDAD, tinteNiebla } from "@/aframe/niebla";
@@ -49,6 +56,16 @@ export function Escena({ ref, entro, giroActivo }: Props) {
       }
     };
     disipar();
+    // La esfera del cielo crece despacio hasta su tamaño completo.
+    const cielo = escena.current?.querySelector<AEntity>("#cielo");
+    const crecer = () => {
+      const k = estado.reducir ? 1 : Math.min(1, (performance.now() - t0) / CRECIMIENTO_MS);
+      // A-Frame invierte la esfera en X para mostrar la imagen por dentro: se conserva.
+      const e = escalaCielo(k);
+      cielo?.object3D?.scale.set(-e, e, e);
+      if (k < 1) requestAnimationFrame(crecer);
+    };
+    crecer();
     setTimeout(
       () => {
         estado.ready = true;
@@ -151,10 +168,17 @@ export function Escena({ ref, entro, giroActivo }: Props) {
       renderer="antialias:false;colorManagement:true"
       nubes=""
     >
-      <a-sky id="cielo" radius="3000" rotation="0 -90 0" arai-sky="" />
+      <a-sky
+        id="cielo"
+        radius={RADIO_CIELO}
+        position={`0 ${alturaCielo()} 0`}
+        scale={`${-ESCALA_INICIAL} ${ESCALA_INICIAL} ${ESCALA_INICIAL}`}
+        rotation="0 -90 0"
+        arai-sky=""
+      />
       <a-sky
         id="niebla"
-        radius="2400"
+        radius="500"
         rotation="0 -90 0"
         material={`shader:flat;transparent:true;blending:multiply;color:${tinteNiebla(NIEBLA_OPACIDAD)}`}
         arai-niebla=""

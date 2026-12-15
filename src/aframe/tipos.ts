@@ -33,6 +33,7 @@ export interface LookControls {
 export interface AEntity extends HTMLElement {
   hasLoaded?: boolean;
   components?: Record<string, unknown>;
+  object3D?: { scale: { y: number; set(x: number, y: number, z: number): unknown } };
   getObject3D(nombre: string):
     | {
         material: {
