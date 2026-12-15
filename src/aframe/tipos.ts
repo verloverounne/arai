@@ -33,7 +33,16 @@ export interface LookControls {
 export interface AEntity extends HTMLElement {
   hasLoaded?: boolean;
   components?: Record<string, unknown>;
-  getObject3D(nombre: string): { material: { opacity: number } } | undefined;
+  getObject3D(nombre: string):
+    | {
+        material: {
+          opacity: number;
+          premultipliedAlpha: boolean;
+          needsUpdate: boolean;
+          color: { set(valor: string): unknown };
+        };
+      }
+    | undefined;
 }
 
 export interface AScene extends AEntity {

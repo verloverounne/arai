@@ -26,6 +26,17 @@ export function registrarComponentes(AFRAME: AFrame) {
     },
   });
 
+  // Niebla: el modo multiply de la escena solo funciona con alfa premultiplicado.
+  AFRAME.registerComponent("arai-niebla", {
+    dependencies: ["material"],
+    init(this: ComponenteCielo) {
+      const malla = this.el.getObject3D("mesh");
+      if (!malla) return;
+      malla.material.premultipliedAlpha = true;
+      malla.material.needsUpdate = true;
+    },
+  });
+
   // Nubes: en cada cuadro proyecta la posición de cada servicio en el cielo a la pantalla
   // y mueve su ancla.
   AFRAME.registerComponent("nubes", {

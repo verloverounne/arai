@@ -97,13 +97,17 @@ export function Nubes({ actual, onAbrir }: Props) {
           >
             <span className="nube-imagen">
               <img src={s.imagen} alt="" loading="eager" draggable={false} />
-              <span
-                className="isotipo-vidrio"
-                aria-hidden="true"
-                style={{ maskImage: ISOTIPO_MASCARA, WebkitMaskImage: ISOTIPO_MASCARA }}
-              />
+              {s.id === "arai" ? (
+                <span className="logo-marca" aria-hidden="true" />
+              ) : (
+                <span
+                  className="isotipo-vidrio"
+                  aria-hidden="true"
+                  style={{ maskImage: ISOTIPO_MASCARA, WebkitMaskImage: ISOTIPO_MASCARA }}
+                />
+              )}
             </span>
-            <span className="et">{s.nube}</span>
+            {s.id === "arai" ? null : <span className="et">{s.nube}</span>}
           </button>
         </div>
       ))}

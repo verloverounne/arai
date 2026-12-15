@@ -5,6 +5,7 @@ import { crearCamara, type Camara } from "@/aframe/camara";
 import { cargarAFrame } from "@/aframe/cargar";
 import { registrarComponentes } from "@/aframe/componentes";
 import { estado, rad } from "@/aframe/estado";
+import { NIEBLA_OPACIDAD, tinteNiebla } from "@/aframe/niebla";
 import type { AEntity, AScene, LookControls } from "@/aframe/tipos";
 
 export interface EscenaApi {
@@ -23,9 +24,6 @@ interface Props {
   giroActivo: boolean;
 }
 
-// Velo blanco y tenue de la entrada: sin imagen ni color propio, para no teñir el cielo.
-const NIEBLA_OPACIDAD = 0.35;
-
 export function Escena({ ref, entro, giroActivo }: Props) {
   const [aframeListo, setAframeListo] = useState(false);
   const [cargada, setCargada] = useState(false);
@@ -43,7 +41,7 @@ export function Escena({ ref, entro, giroActivo }: Props) {
     const disipar = () => {
       const k = Math.min(1, (performance.now() - t0) / dur);
       const malla = niebla?.getObject3D("mesh");
-      if (malla) malla.material.opacity = NIEBLA_OPACIDAD * (1 - k * k * (3 - 2 * k));
+      malla?.material.color.set(tinteNiebla(NIEBLA_OPACIDAD * (1 - k * k * (3 - 2 * k))));
       if (k < 1) requestAnimationFrame(disipar);
       else {
         niebla?.setAttribute("visible", "false");
@@ -158,7 +156,8 @@ export function Escena({ ref, entro, giroActivo }: Props) {
         id="niebla"
         radius="1200"
         rotation="0 -90 0"
-        material={`shader:flat;transparent:true;opacity:${NIEBLA_OPACIDAD};color:#fff`}
+        material={`shader:flat;transparent:true;blending:multiply;color:${tinteNiebla(NIEBLA_OPACIDAD)}`}
+        arai-niebla=""
       />
       <a-entity
         camera="fov:72"

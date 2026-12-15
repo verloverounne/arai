@@ -16,6 +16,9 @@ import { Menu } from "./Menu";
 import { Nubes } from "./Nubes";
 import { Panel } from "./Panel";
 
+/** Al elegir un chip, la tarjeta espera para que se vea el cielo girar hacia esa nube. */
+const ESPERA_CHIP_MS = 700;
+
 const FLECHAS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"];
 
 const enfocar = (el: Element | null) => {
@@ -26,28 +29,40 @@ export function Landing() {
   const escena = useRef<EscenaApi>(null);
   const gatillo = useRef<Element | null>(null);
   const listaRef = useRef(false);
+  const espera = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const [actual, setActual] = useState(-1);
   const [mostrado, setMostrado] = useState<number | null>(null);
+  const [panelAbierto, setPanelAbierto] = useState(false);
   const [listaAbierta, setListaAbierta] = useState(false);
   const [introFuera, setIntroFuera] = useState(false);
   const [pistaOculta, setPistaOculta] = useState(false);
   const [giroActivo, setGiroActivo] = useState(false);
 
-  const abrir = useCallback((i: number) => {
+  // `demora` retrasa la tarjeta (no el giro del cielo) cuando todavía no hay ninguna abierta.
+  const abrir = useCallback((i: number, demora = 0) => {
+    const yaAbierto = estado.actual >= 0;
+    clearTimeout(espera.current);
     estado.actual = i;
     estado.interactuo = true;
     setActual(i);
-    setMostrado(i);
     setPistaOculta(true);
     escena.current?.mirar(i, true);
-    gatillo.current = document.activeElement;
-    setTimeout(() => enfocar(document.getElementById("panel")), estado.reducir ? 0 : 200);
+    if (!yaAbierto) gatillo.current = document.activeElement;
+    const mostrar = () => {
+      setMostrado(i);
+      setPanelAbierto(true);
+      setTimeout(() => enfocar(document.getElementById("panel")), estado.reducir ? 0 : 200);
+    };
+    if (demora > 0 && !yaAbierto && !estado.reducir) espera.current = setTimeout(mostrar, demora);
+    else mostrar();
   }, []);
 
   const cerrar = useCallback(() => {
+    clearTimeout(espera.current);
     estado.actual = -1;
     setActual(-1);
+    setPanelAbierto(false);
     enfocar(gatillo.current);
   }, []);
 
@@ -106,11 +121,12 @@ export function Landing() {
     return () => {
       removeEventListener("keydown", alTeclear);
       gestos.forEach((ev) => removeEventListener(ev, alInteractuar));
+      clearTimeout(espera.current);
     };
   }, [cerrar, cerrarLista]);
 
   return (
-    <div className={actual >= 0 ? "arai panel" : "arai"}>
+    <div className={panelAbierto ? "arai panel" : "arai"}>
       <IsotipoSimbolo />
 
       <ClientOnly fallback={null}>
@@ -133,7 +149,7 @@ export function Landing() {
         </div>
         <Menu
           actual={actual}
-          onAbrir={abrir}
+          onAbrir={(i) => abrir(i, ESPERA_CHIP_MS)}
           onFoco={(i) => {
             if (estado.actual < 0) escena.current?.mirar(i);
           }}
@@ -141,7 +157,7 @@ export function Landing() {
       </div>
 
       <Panel
-        abierto={actual >= 0}
+        abierto={panelAbierto}
         indice={mostrado}
         onCerrar={cerrar}
         onAnterior={() => abrir((estado.actual - 1 + SERVICIOS.length) % SERVICIOS.length)}

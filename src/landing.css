@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #marca{position:absolute;left:clamp(14px,3vw,32px);top:clamp(12px,2.4vw,24px);display:block}
 #marca img{width:auto;height:clamp(30px,4.4vw,44px);display:block}
 #acciones{position:absolute;right:clamp(12px,3vw,32px);top:clamp(12px,2.4vw,24px);display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(38,34,77,.75);backdrop-filter:blur(14px);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;text-decoration:none;color:var(--rosa)}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(38,34,77,.75);backdrop-filter:blur(14px);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;text-decoration:none;color:#fff}
 .btn:hover,.btn:focus{color:var(--menta);border-color:var(--menta);box-shadow:0 0 14px rgba(255,248,59,.45)}
 #pista{font-weight:700;position:absolute;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:8px 14px;border-radius:999px;background:rgba(38,34,77,.55);transition:opacity .6s;white-space:nowrap}
 #chips{position:absolute;left:0;right:0;bottom:0;padding:10px clamp(10px,3vw,32px) calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;background:none}
@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #chips.mas-der{mask-image:linear-gradient(to left,transparent,#000 36px)}
 #chips.mas-izq.mas-der{mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
 #chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(38,34,77,.75);backdrop-filter:blur(14px);color:var(--rosa);font-family:var(--mono);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.chip{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(38,34,77,.75);backdrop-filter:blur(14px);color:#fff;font-family:var(--mono);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
 .chip:hover,.chip:focus,.chip[aria-current="true"]{color:var(--menta);border-color:var(--menta);box-shadow:0 0 14px rgba(255,248,59,.45)}
 /* Centrado con márgenes: si los botones no entran, la barra se desplaza sin recortar el primero. */
 @media(min-width:900px){#chips>:first-child{margin-left:auto}#chips>:last-child{margin-right:auto}.arai.panel #chips{right:min(440px,100%)}.arai.panel #chips>:first-child{margin-left:0}}
@@ -42,14 +42,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nube-imagen img{display:block;width:100%;height:auto;transform:scale(3);pointer-events:none}
 .isotipo-vidrio{position:absolute;left:50%;top:50%;width:var(--iso-ancho,34%);aspect-ratio:150/78;transform:translate(-50%,-50%);background:rgba(255,255,255,.18);backdrop-filter:blur(10px);mask-size:contain;mask-position:center;mask-repeat:no-repeat;pointer-events:none;transition:background-color .25s}
 .isotipo-vidrio::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22128%22%20height%3D%22128%22%20viewBox%3D%220%200%20128%20128%22%3E%3Cfilter%20id%3D%22grain%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.85%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url%28%23grain%29%22%2F%3E%3C%2Fsvg%3E");background-size:128px 128px;opacity:.25;mix-blend-mode:soft-light}
-.nube .et{position:relative;font-family:var(--mono);font-weight:800;font-size:clamp(12px,1.25vw,14px);letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.25;max-width:100%;text-shadow:0 1px 8px rgba(20,32,221,.7)}
+.nube .et{position:relative;font-family:var(--mono);font-weight:800;font-size:clamp(12px,1.25vw,14px);letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.25;max-width:100%;color:var(--rosa);text-shadow:0 0 2px #fff,0 0 8px rgba(255,255,255,.9)}
 .nube:hover::before,.nube:focus::before,.nube.sel::before{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .nube:hover .nube-imagen,.nube:focus .nube-imagen{transform:scale(1.06)}
 .nube:hover .isotipo-vidrio,.nube:focus .isotipo-vidrio,.nube.sel .isotipo-vidrio{background:rgba(255,255,255,.3)}
 @supports not ((backdrop-filter:blur(10px)) and (mask-image:linear-gradient(white,white))){.nube .isotipo-vidrio,.nube:hover .isotipo-vidrio,.nube:focus .isotipo-vidrio,.nube.sel .isotipo-vidrio{background:rgba(255,255,255,.35)}}
-/* Solo la nube ARAI lleva el isotipo en azul sólido; las demás conservan el vidrio. */
-.nube.marca .isotipo-vidrio,.nube.marca:hover .isotipo-vidrio,.nube.marca:focus .isotipo-vidrio,.nube.marca.sel .isotipo-vidrio{background:var(--indigo);backdrop-filter:none}
-.nube.marca .isotipo-vidrio::after{display:none}
+/* La nube ARAI lleva el logo completo en azul, sin vidrio ni texto debajo. */
+.logo-marca{position:absolute;left:50%;top:50%;width:52%;aspect-ratio:900/762;transform:translate(-50%,-50%);background:var(--indigo);mask:url(/assets/arai-logo-vertical-navy.png) center/contain no-repeat;pointer-events:none}
 .nube.arrastrando{cursor:grabbing}
 .nube.big{--w:min(280px,34vw)}
 @keyframes flota{0%,100%{translate:0 -6px}50%{translate:0 6px}}
@@ -58,7 +57,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.nube{animation:none}.anchor,.nube-imagen,.isotipo-vidrio,.nube::before{transition:none}.nube:hover .nube-imagen,.nube:focus .nube-imagen{transform:none}}
 
 /* Panel y tarjeta de servicio (la ficha se comparte con la vista de lista) */
-#panel{position:fixed;z-index:8;right:0;top:0;bottom:0;width:min(460px,100%);background:rgba(38,34,77,.94);backdrop-filter:blur(10px);padding:clamp(28px,4vw,48px);padding-bottom:calc(clamp(28px,4vw,48px) + env(safe-area-inset-bottom));overflow:auto;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:28px;border-left:1.5px solid rgba(255,255,255,.25)}
+#panel{position:fixed;z-index:8;right:0;top:0;bottom:0;width:min(460px,100%);background:rgba(38,34,77,.68);backdrop-filter:blur(2px);padding:clamp(28px,4vw,48px);padding-bottom:calc(clamp(28px,4vw,48px) + env(safe-area-inset-bottom));overflow:auto;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:28px;border-left:1.5px solid rgba(255,255,255,.25)}
 #panel.abierto{transform:none}
 .ficha{display:flex;flex-direction:column;gap:22px;color:#fff}
 .ficha .cat{font-weight:800;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--menta)}
@@ -91,8 +90,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 #lista h1{font-family:var(--mono);font-weight:800;font-size:clamp(28px,5vw,44px);margin:0;line-height:1.1}
 #lista .lead{font-size:19px;line-height:1.6;margin:0;max-width:60ch}
 #lista .cerrar{justify-self:end}
-/* Sobre fondos claros el relleno va sólido para que el texto magenta se lea. */
-#lista .btn,#intro .btn{background:var(--noche)}
 #l-items{margin:0;padding:0;list-style:none;display:grid;gap:16px}
 #l-items>li{display:grid;gap:16px}
 #l-items .item{width:100%;min-height:60px;padding:12px 24px;justify-content:space-between;text-align:left;font-size:14px}
