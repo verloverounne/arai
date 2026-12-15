@@ -1,6 +1,6 @@
-// Datos de contacto. Son los valores de ejemplo del prototipo: reemplazar por los reales.
+// Datos de contacto. WhatsApp confirmado; correo de ejemplo del prototipo.
 export const CONTACTO = {
-  whatsapp: "5493790000000",
+  whatsapp: "5493794947900",
   correo: "contacto@arai.example",
 };
 
