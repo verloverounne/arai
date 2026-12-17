@@ -66,25 +66,6 @@ export function Nubes({ actual, onAbrir }: Props) {
   };
 
   return (
-    <>
-    {/* Una capa completa detrás de TODOS los textos; el PNG no captura gestos. */}
-    <div id="imagenes-nubes" aria-hidden="true">
-      {SERVICIOS.map((s, i) => (
-        <div
-          key={s.id}
-          className="anchor imagen-anchor"
-          ref={(el) => { estado.imagenes[i] = el; }}
-          style={{ transitionDelay: `${i * 170}ms` }}
-        >
-          <span
-            className={`nube-png${s.big ? " big" : ""}${s.id === "arai" ? " marca" : ""}${i === actual ? " sel" : ""}`}
-            style={{ "--d": `${-i * 1.3}s` } as CSSProperties}
-          >
-            <img src={s.imagen} alt="" loading="eager" draggable={false} />
-          </span>
-        </div>
-      ))}
-    </div>
     <div id="nubes" aria-hidden="false">
       {SERVICIOS.map((s, i) => (
         <div
@@ -105,10 +86,6 @@ export function Nubes({ actual, onAbrir }: Props) {
             onPointerMove={alMover}
             onPointerUp={alSoltar}
             onPointerCancel={alSoltar}
-            onPointerEnter={() => estado.imagenes[i]?.classList.add("sobre")}
-            onPointerLeave={() => estado.imagenes[i]?.classList.remove("sobre")}
-            onFocus={() => estado.imagenes[i]?.classList.add("sobre")}
-            onBlur={() => estado.imagenes[i]?.classList.remove("sobre")}
             onClick={() => {
               // El clic que llega al soltar después de arrastrar no abre el servicio.
               if (arrastro.current) {
@@ -119,8 +96,7 @@ export function Nubes({ actual, onAbrir }: Props) {
             }}
           >
             <span className="nube-imagen">
-              {/* Reserva las dimensiones originales sin pintar el PNG delante del texto. */}
-              <img className="nube-medida" src={s.imagen} alt="" loading="eager" draggable={false} />
+              <img src={s.imagen} alt="" loading="eager" draggable={false} />
               {s.id === "arai" ? (
                 <span className="logo-marca" aria-hidden="true" />
               ) : (
@@ -136,6 +112,5 @@ export function Nubes({ actual, onAbrir }: Props) {
         </div>
       ))}
     </div>
-    </>
   );
 }
