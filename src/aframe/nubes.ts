@@ -5,12 +5,6 @@ import type { Vec3 } from "./tipos";
 /** Movimiento del puntero, en píxeles, a partir del cual un toque pasa a ser un arrastre. */
 export const UMBRAL_ARRASTRE = 6;
 
-/** Plano original común de las nubes y sus rótulos. */
-export const DISTANCIA_TEXTO = 10;
-
-/** Sin azar: todas las imágenes recuperan la misma distancia original. */
-export const DISTANCIA_IMAGEN = DISTANCIA_TEXTO;
-
 export const esArrastre = (dx: number, dy: number) => Math.hypot(dx, dy) > UMBRAL_ARRASTRE;
 
 const EL_MIN = -35;

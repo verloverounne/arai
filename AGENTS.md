@@ -36,7 +36,7 @@ use the editor.
 - Per-frame scene state (camera, cloud anchors) lives in `src/aframe/estado.ts`, outside React, so animation does not re-render the page.
 - Request orientation permission through `src/aframe/giroscopio.ts` from the entry gesture and pass its result to the scene as state; this preserves browser gesture requirements and permissions granted before A-Frame finishes loading.
 - Landing styles stay in `src/landing.css` (IDs and classes, not Tailwind utilities) to preserve the prototype and requested visual refinements; `docs/` and existing `public/assets/` files are read-only references.
-- Cloud images are declared by each service's `imagen` field and stored at `/assets/nubes/`; project PNGs in their own screen-blended layer behind the entire fixed-depth label layer, so no image can cover another service's text. Use a common fixed distance and share angles with the draggable text anchors to keep both synchronized without random depth.
+- Cloud images are declared by each service's `imagen` field and stored at `/assets/nubes/`; render them decoratively below an overlaid isotipo without changing the scene's anchors or dimensions.
 - Scale only the cloud PNG image in CSS, keeping its layout box unchanged so the overlaid isotipo and button label retain their dimensions and positions.
 - Preserve the header logo's intrinsic aspect ratio with accurate image dimensions and automatic width when CSS sets its height, avoiding distortion at any viewport.
 - The isotipo symbol and frosted-glass mask share the same geometry in `IsotipoSimbolo`; clip the veil, backdrop blur and grain to that mask to preserve the original shape. The resplandor token is exclusively for glow shadows and radial gradients.

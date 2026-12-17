@@ -1,3 +1,4 @@
-# Profundidad uniforme de nubes
-- [x] Restablecer la distancia original común, sin azar y sin cambiar tamaños ni capas.
-- [x] Comprobar profundidad uniforme, arrastre y apertura; pasar pruebas.
+# Punto de vista y crecimiento del cielo
+- [x] Punto de vista un 15% más arriba en el eje vertical.
+- [x] La esfera del cielo crece suavemente al entrar.
+- [x] Verificar en escritorio, tablet y celular; compilación y tests.
