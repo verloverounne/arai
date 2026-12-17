@@ -81,7 +81,8 @@ export function Landing() {
   const entrar = () => {
     // Pedirlo antes de cualquier espera, mientras sigue vigente el gesto del usuario.
     void solicitarGiroscopio().then(setGiroActivo);
-    setIntroFuera(true);
+    // De una vez, para que la barra inferior ya esté visible al enfocar su primer botón.
+    flushSync(() => setIntroFuera(true));
     escena.current?.entrar();
     setTimeout(() => setPistaOculta(true), 9000);
     enfocar(document.querySelector("#chips .chip"));
@@ -126,7 +127,7 @@ export function Landing() {
   }, [cerrar, cerrarLista]);
 
   return (
-    <div className={panelAbierto ? "arai panel" : "arai"}>
+    <div className={["arai", panelAbierto ? "panel" : "", introFuera ? "" : "inicio"].join(" ").trim()}>
       <IsotipoSimbolo />
 
       <ClientOnly fallback={null}>
@@ -144,8 +145,9 @@ export function Landing() {
           onLista={abrirLista}
           onContacto={() => abrir(0)}
         />
-        <div id="pista" role="status" style={pistaOculta ? { opacity: 0 } : undefined}>
-          Arrastrá para mirar. Tocá una nube.
+        {/* La pista aparece en el centro recién al entrar, y se va sola o al abrir una nube. */}
+        <div id="pista" role="status" className={introFuera && !pistaOculta ? "visible" : undefined}>
+          {introFuera ? "Arrastrá para mirar. Tocá una nube." : null}
         </div>
         <Menu
           actual={actual}

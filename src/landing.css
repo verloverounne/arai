@@ -21,7 +21,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 #acciones{position:absolute;right:clamp(12px,3vw,32px);top:clamp(12px,2.4vw,24px);display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(38,34,77,.75);backdrop-filter:blur(14px);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;text-decoration:none;color:#fff}
 .btn:hover,.btn:focus{color:var(--menta);border-color:var(--menta);box-shadow:0 0 14px rgba(255,248,59,.45)}
-#pista{font-weight:700;position:absolute;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:8px 14px;border-radius:999px;background:rgba(38,34,77,.55);transition:opacity .6s;white-space:nowrap}
+#pista{font-weight:700;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none!important;opacity:0;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:8px 14px;border-radius:999px;background:rgba(38,34,77,.55);transition:opacity .6s;white-space:nowrap}
+/* Espera a que se vaya la bienvenida antes de mostrarse. */
+#pista.visible{opacity:1;transition:opacity .6s 1.2s}
+/* En la bienvenida la barra inferior no se puede usar, así que no se muestra. */
+#chips{transition:opacity .8s}
+.arai.inicio #chips{visibility:hidden;opacity:0}
 #chips{position:absolute;left:0;right:0;bottom:0;padding:10px clamp(10px,3vw,32px) calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;background:none}
 #chips.mas-izq{mask-image:linear-gradient(to right,transparent,#000 36px)}
 #chips.mas-der{mask-image:linear-gradient(to left,transparent,#000 36px)}
@@ -78,7 +83,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 #intro{position:fixed;inset:0;z-index:9;display:grid;place-items:center;text-align:center;padding:24px;color:var(--noche);transition:opacity 1.6s ease;background:radial-gradient(closest-side,rgba(249,249,250,.86),rgba(249,249,250,0))}
 #intro.fuera{opacity:0;pointer-events:none}
 #intro .caja{display:grid;gap:18px;justify-items:center;max-width:520px}
-#intro img{width:min(240px,56vw);height:auto}
+#entrar{display:grid;gap:14px;justify-items:center;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+#intro img{width:min(240px,56vw);height:auto;display:block;transition:transform .3s}
+#entrar:hover img,#entrar:focus-visible img{transform:scale(1.04)}
+#entrar .rotulo{opacity:0;transition:opacity .3s}
+#entrar:hover .rotulo,#entrar:focus-visible .rotulo{opacity:1;color:var(--menta);border-color:var(--menta);box-shadow:0 0 14px rgba(255,248,59,.45)}
+#entrar:focus-visible{outline:none}
 #intro p{margin:0;font-size:clamp(17px,2.4vw,20px);line-height:1.45;font-weight:500}
 #intro .btn{font-size:14px;padding:0 26px;min-height:52px}
 #intro small{font-weight:700;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
