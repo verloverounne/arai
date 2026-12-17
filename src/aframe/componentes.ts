@@ -99,7 +99,9 @@ export function registrarComponentes(AFRAME: AFrame) {
         imagen.dataset["profundidad"] = `${distancia}`;
         imagen.style.zIndex = `${Math.round((20 - distancia) * 100)}`;
         if (visible) {
-          imagen.style.transform = `translate3d(${(this.v.x * 0.5 + 0.5) * w}px,${(-this.v.y * 0.5 + 0.5) * h}px,0) scale(${DISTANCIA_TEXTO / distancia})`;
+          // El PNG es HTML: su caja ya conserva el tamaño en pantalla. No aplicar
+          // la reducción por distancia equivale a compensar la perspectiva 3D.
+          imagen.style.transform = `translate3d(${(this.v.x * 0.5 + 0.5) * w}px,${(-this.v.y * 0.5 + 0.5) * h}px,0) scale(1)`;
         }
       });
     },

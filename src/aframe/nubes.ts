@@ -8,9 +8,9 @@ export const UMBRAL_ARRASTRE = 6;
 /** Todos los rótulos conservan este plano; solo los PNG cambian de distancia. */
 export const DISTANCIA_TEXTO = 10;
 
-/** Una distancia aleatoria detrás del texto, sin acercar nunca una imagen a la cámara. */
+/** Rango de cuatro unidades, siempre detrás del texto y dentro de la esfera del cielo. */
 export const profundidadImagen = (azar: number) =>
-  DISTANCIA_TEXTO + 0.5 + Math.max(0, Math.min(1, azar)) * 5.5;
+  DISTANCIA_TEXTO + 0.5 + Math.max(0, Math.min(1, azar)) * 4;
 
 export const esArrastre = (dx: number, dy: number) => Math.hypot(dx, dy) > UMBRAL_ARRASTRE;
 
