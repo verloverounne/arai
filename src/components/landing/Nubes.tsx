@@ -1,7 +1,8 @@
 // Las nubes flotantes. La escena mueve cada ancla para que siga su lugar en el cielo.
 // Un toque abre el servicio; arrastrar una nube la lleva a otro lugar del cielo sin abrirlo.
-import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 
+import { opacidadNube } from "@/aframe/desplazamiento";
 import { estado } from "@/aframe/estado";
 import { esArrastre, moverNube } from "@/aframe/nubes";
 import { SERVICIOS } from "@/data/servicios";
@@ -28,6 +29,9 @@ export function Nubes({ actual, onAbrir }: Props) {
   const gesto = useRef<Gesto | null>(null);
   const arrastro = useRef(false);
   const [arrastrada, setArrastrada] = useState(-1);
+  // El azar se sortea en el navegador, una vez por visita, para no diferir del servidor.
+  const [opacidades, setOpacidades] = useState<number[]>([]);
+  useEffect(() => setOpacidades(SERVICIOS.map(() => opacidadNube(Math.random()))), []);
 
   const alPresionar = (i: number, e: PointerEvent<HTMLButtonElement>) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -96,7 +100,13 @@ export function Nubes({ actual, onAbrir }: Props) {
             }}
           >
             <span className="nube-imagen">
-              <img src={s.imagen} alt="" loading="eager" draggable={false} />
+              <img
+                src={s.imagen}
+                alt=""
+                loading="eager"
+                draggable={false}
+                style={{ opacity: opacidades[i] ?? opacidadNube(0.5) }}
+              />
               {s.id === "arai" ? (
                 <span className="logo-marca" aria-hidden="true" />
               ) : (

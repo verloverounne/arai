@@ -1,8 +1,9 @@
 // Componentes A-Frame de la landing. Se registran una sola vez, antes de montar la escena.
 import { SERVICIOS } from "@/data/servicios";
 import { imagenBruma } from "./cielo";
-import { esMovil, estado, rad } from "./estado";
-import { oscilacion, proyectarAncla } from "./nubes";
+import { DISTANCIA_NUBES, escalaNube } from "./desplazamiento";
+import { esMovil, estado } from "./estado";
+import { direccionDe, oscilacion, proyectarAncla } from "./nubes";
 import type { AEntity, AFrame, AScene, Vec3 } from "./tipos";
 
 interface ComponenteCielo {
@@ -70,14 +71,15 @@ export function registrarComponentes(AFRAME: AFrame) {
         const pos = estado.posiciones[i];
         if (!ancla || !pos) return;
         const osc = oscilacion(i, ahora);
-        const a = rad(pos.az + osc.az);
-        const e = rad(pos.el + osc.el);
-        this.v
-          .set(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e))
-          .multiplyScalar(10);
+        const d = direccionDe(pos.az + osc.az, pos.el + osc.el);
+        this.v.set(d.x, d.y, d.z).multiplyScalar(DISTANCIA_NUBES);
+        // De cerca la nube se ve más grande; de lejos, más chica.
+        const escala = escalaNube(
+          Math.hypot(this.v.x - estado.desplazamiento.x, this.v.y, this.v.z - estado.desplazamiento.z),
+        );
         this.v.y += 1.6;
         this.v.project(cam);
-        proyectarAncla(ancla, this.v, w, h, estado.ready);
+        proyectarAncla(ancla, this.v, w, h, estado.ready, escala);
       });
     },
   });

@@ -19,6 +19,8 @@ export const estado = {
   posiciones: SERVICIOS.map((s) => ({ az: s.az, el: s.el })),
   /** Cámara de la escena, para pasar de un punto de la pantalla a un punto del cielo. */
   camara: null as Camara3D | null,
+  /** Cuánto se corrió la persona del centro del cielo al acercarse, alejarse o ir de costado. */
+  desplazamiento: { x: 0, z: 0 },
 };
 
 export const rad = (grados: number) => (grados * Math.PI) / 180;

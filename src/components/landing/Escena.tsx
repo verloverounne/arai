@@ -13,6 +13,7 @@ import {
 } from "@/aframe/cielo";
 import { registrarComponentes } from "@/aframe/componentes";
 import { estado, rad } from "@/aframe/estado";
+import { escucharDesplazamiento } from "@/aframe/gestos";
 import { NIEBLA_OPACIDAD, tinteNiebla } from "@/aframe/niebla";
 import type { AEntity, AScene, LookControls } from "@/aframe/tipos";
 
@@ -21,7 +22,10 @@ export interface EscenaApi {
   entrar(): void;
   irA(yaw: number, pitch: number, ms?: number): void;
   mirar(i: number, conPanel?: boolean): void;
-  girarConTecla(tecla: string): void;
+  /** Flechas: acercarse, alejarse o correrse de costado. */
+  moverConTecla(tecla: string): void;
+  /** Volver al centro del cielo. */
+  centrar(): void;
   soltar(): void;
 }
 
@@ -82,7 +86,8 @@ export function Escena({ ref, entro, giroActivo }: Props) {
       entrar: entrada,
       irA: (yaw, pitch, ms) => camara.current?.irA(yaw, pitch, ms),
       mirar: (i, conPanel) => camara.current?.mirar(i, conPanel),
-      girarConTecla: (tecla) => camara.current?.girarConTecla(tecla),
+      moverConTecla: (tecla) => camara.current?.moverConTecla(tecla),
+      centrar: () => camara.current?.centrar(),
       soltar: () => camara.current?.soltar(),
     }),
     [entrada],
@@ -108,13 +113,15 @@ export function Escena({ ref, entro, giroActivo }: Props) {
     const scene = escena.current as AScene | null;
     if (!aframeListo || !scene) return;
     let cam: AEntity | null = null;
+    let dejarDeEscuchar: (() => void) | undefined;
 
     const lista = () => {
       const lc = cam?.components?.["look-controls"] as LookControls | undefined;
-      if (!lc) return;
+      if (!lc || !cam?.object3D) return;
       lc.pitchObject.rotation.x = rad(2);
-      camara.current = crearCamara(lc);
+      camara.current = crearCamara(lc, cam.object3D);
       camara.current.arrancar();
+      dejarDeEscuchar = escucharDesplazamiento(camara.current, lc);
       setCargada(true);
     };
     const iniciar = () => {
@@ -130,6 +137,7 @@ export function Escena({ ref, entro, giroActivo }: Props) {
     return () => {
       scene.removeEventListener("loaded", iniciar);
       cam?.removeEventListener("loaded", lista);
+      dejarDeEscuchar?.();
       camara.current?.parar();
       camara.current = null;
     };

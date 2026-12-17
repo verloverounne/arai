@@ -108,7 +108,7 @@ export function Landing() {
         !/BUTTON|A|INPUT/.test(document.activeElement?.tagName ?? "")
       ) {
         estado.interactuo = true;
-        escena.current?.girarConTecla(e.key);
+        escena.current?.moverConTecla(e.key);
       }
     };
     const alInteractuar = () => {
@@ -140,6 +140,7 @@ export function Landing() {
         <BarraSuperior
           onMarca={() => {
             cerrar();
+            escena.current?.centrar();
             escena.current?.irA(0, rad(9));
           }}
           onLista={abrirLista}

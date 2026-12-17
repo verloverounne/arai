@@ -17,6 +17,12 @@ export interface Camara3D {
   getWorldPosition(destino: Vec3): Vec3;
 }
 
+/** Lugar y giro de una entidad de la escena. */
+export interface Cuerpo3D {
+  position: { x: number; y: number; z: number };
+  rotation: { y: number };
+}
+
 export interface AFrame {
   components: Record<string, unknown>;
   registerComponent(nombre: string, definicion: object): void;
@@ -28,12 +34,13 @@ export interface LookControls {
   pitchObject: { rotation: { x: number } };
   data: { magicWindowTrackingEnabled: boolean };
   updateMagicWindowOrientation?: () => void;
+  touchStarted?: boolean;
 }
 
 export interface AEntity extends HTMLElement {
   hasLoaded?: boolean;
   components?: Record<string, unknown>;
-  object3D?: { scale: { y: number; set(x: number, y: number, z: number): unknown } };
+  object3D?: Cuerpo3D & { scale: { y: number; set(x: number, y: number, z: number): unknown } };
   getObject3D(nombre: string):
     | {
         material: {
