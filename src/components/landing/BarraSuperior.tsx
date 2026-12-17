@@ -7,11 +7,13 @@ interface Props {
   actual: number;
   onMarca(): void;
   onLista(): void;
+  silenciado: boolean;
+  onSilencio(): void;
   onAbrir(i: number): void;
   onFoco(i: number): void;
 }
 
-export function BarraSuperior({ actual, onMarca, onLista, onAbrir, onFoco }: Props) {
+export function BarraSuperior({ actual, onMarca, onLista, onAbrir, onFoco, silenciado, onSilencio }: Props) {
   const barra = useRef<HTMLElement>(null);
   const [menuAbierto, setMenuAbierto] = useState(false);
 
@@ -57,8 +59,21 @@ export function BarraSuperior({ actual, onMarca, onLista, onAbrir, onFoco }: Pro
         }}
         onFoco={onFoco}
       />
-      <button type="button" className="btn" id="b-lista" onClick={onLista}>
+      <button type="button" className="enlace" id="b-lista" onClick={onLista}>
         <span className="l">Ver como </span>lista
+      </button>
+      <button
+        type="button"
+        className="enlace"
+        id="b-silencio"
+        aria-label={silenciado ? "Activar sonido" : "Silenciar ambiente"}
+        aria-pressed={silenciado}
+        onClick={onSilencio}
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M11 4 6 8H3v8h3l5 4Z" />
+          <path d={silenciado ? "m16 9 6 6m0-6-6 6" : "M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"} />
+        </svg>
       </button>
       <button
         type="button"

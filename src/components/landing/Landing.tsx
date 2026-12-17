@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 
 import { estado, rad } from "@/aframe/estado";
 import { solicitarGiroscopio } from "@/aframe/giroscopio";
+import ambiente from "@/assets/ambiente-web.m4a.asset.json";
 import { enlaceWhatsApp } from "@/config/contacto";
 import { SERVICIOS } from "@/data/servicios";
 
@@ -15,6 +16,7 @@ import { IsotipoSimbolo } from "./IsotipoSimbolo";
 import { Lista } from "./Lista";
 import { Nubes } from "./Nubes";
 import { Panel } from "./Panel";
+import { useAmbiente } from "./useAmbiente";
 
 /** Al elegir un servicio del menú, la tarjeta espera para que se vea el cielo girar hacia esa nube. */
 const ESPERA_CHIP_MS = 700;
@@ -26,6 +28,7 @@ const enfocar = (el: Element | null) => {
 };
 
 export function Landing() {
+  const { audio, silenciado, iniciar, alternar } = useAmbiente();
   const escena = useRef<EscenaApi>(null);
   const gatillo = useRef<Element | null>(null);
   const listaRef = useRef(false);
@@ -79,6 +82,7 @@ export function Landing() {
   }, []);
 
   const entrar = () => {
+    iniciar();
     // Pedirlo antes de cualquier espera, mientras sigue vigente el gesto del usuario.
     void solicitarGiroscopio().then(setGiroActivo);
     // De una vez, para que el menú ya esté visible al enfocar su primer enlace.
@@ -137,6 +141,7 @@ export function Landing() {
   return (
     <div className={["arai", panelAbierto ? "panel" : "", introFuera ? "" : "inicio"].join(" ").trim()}>
       <IsotipoSimbolo />
+      <audio ref={audio} src={ambiente.url} preload="none" loop />
 
       <ClientOnly fallback={null}>
         <Escena ref={escena} entro={introFuera} giroActivo={giroActivo} />
@@ -152,6 +157,8 @@ export function Landing() {
             escena.current?.irA(0, rad(9));
           }}
           onLista={abrirLista}
+          silenciado={silenciado}
+          onSilencio={alternar}
           actual={actual}
           onAbrir={(i) => abrir(i, ESPERA_CHIP_MS)}
           onFoco={(i) => {

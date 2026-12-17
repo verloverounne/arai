@@ -26,12 +26,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .enlace::after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:4px;border-radius:999px;background:var(--indigo);transform:scaleX(0);transition:transform .25s}
 .enlace:hover,.enlace:focus-visible,.enlace[aria-current="true"]{color:var(--indigo)}
 .enlace:hover::after,.enlace:focus-visible::after,.enlace[aria-current="true"]::after{transform:scaleX(1)}
-#b-lista{flex:0 0 auto;margin-left:auto}
+#b-lista{flex:0 0 auto;margin-left:auto;color:var(--rosa);padding:0;max-width:none}
+#b-lista::after{left:0;right:0;background:currentColor}
+#b-lista:hover,#b-lista:focus-visible{color:var(--indigo)}
+#b-silencio{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;padding:0;color:var(--rosa)}
+#b-silencio::after{display:none}
+#b-silencio:hover,#b-silencio:focus-visible{color:var(--indigo)}
+#b-silencio path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #b-menu{display:none;flex:0 0 auto;width:44px;height:44px;padding:0;border:0;background:none;color:var(--tinta);place-items:center;transition:color .2s}
 #b-menu:hover,#b-menu:focus-visible,#b-menu[aria-expanded="true"]{color:var(--indigo)}
 #b-menu path,.video path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 /* En la bienvenida el menú no se puede usar, así que no se muestra. */
-.arai.inicio #menu,.arai.inicio #b-menu{visibility:hidden;opacity:0}
+.arai.inicio #menu,.arai.inicio #b-menu,.arai.inicio #b-lista,.arai.inicio #b-silencio{visibility:hidden;opacity:0}
 @media(min-width:1440px){.enlace{max-width:none}}
 @media(max-width:1439px){#b-lista .l{display:none}}
 /* Pantallas angostas: los enlaces se pliegan en un menú que abre la hamburguesa. */
@@ -94,7 +100,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #cerrar{align-self:flex-end;flex:0 0 auto;min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);background:transparent;font-size:22px;line-height:1}
 /* Con lugar, la tarjeta empieza debajo de la barra para no tapar el menú. */
 @media(min-width:701px){#panel{top:var(--barra)}}
-@media(max-width:700px){#b-lista{padding:0 12px;font-size:11px}#panel{width:100%;border-left:0;padding-top:calc(24px + env(safe-area-inset-top));transform:translateY(105%)}#panel.abierto{transform:none}}
+@media(max-width:700px){#panel{width:100%;border-left:0;padding-top:calc(24px + env(safe-area-inset-top));transform:translateY(105%)}#panel.abierto{transform:none}}
 
 /* Intro */
 #intro{position:fixed;inset:0;z-index:9;display:grid;place-items:center;text-align:center;padding:24px;color:var(--noche);transition:opacity 1.6s ease;background:radial-gradient(closest-side,rgba(249,249,250,.86),rgba(249,249,250,0))}
