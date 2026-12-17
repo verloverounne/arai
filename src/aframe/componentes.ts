@@ -2,7 +2,7 @@
 import { SERVICIOS } from "@/data/servicios";
 import { imagenBruma } from "./cielo";
 import { esMovil, estado, rad } from "./estado";
-import { oscilacion } from "./nubes";
+import { oscilacion, proyectarAncla } from "./nubes";
 import type { AEntity, AFrame, AScene, Vec3 } from "./tipos";
 
 interface ComponenteCielo {
@@ -77,11 +77,7 @@ export function registrarComponentes(AFRAME: AFrame) {
           .multiplyScalar(10);
         this.v.y += 1.6;
         this.v.project(cam);
-        const visible = this.v.z < 1 && Math.abs(this.v.x) < 1.15 && Math.abs(this.v.y) < 1.15;
-        ancla.classList.toggle("on", visible && estado.ready);
-        if (visible) {
-          ancla.style.transform = `translate3d(${(this.v.x * 0.5 + 0.5) * w}px,${(-this.v.y * 0.5 + 0.5) * h}px,0)`;
-        }
+        proyectarAncla(ancla, this.v, w, h, estado.ready);
       });
     },
   });

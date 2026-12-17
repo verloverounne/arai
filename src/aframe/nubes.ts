@@ -7,6 +7,17 @@ export const UMBRAL_ARRASTRE = 6;
 
 export const esArrastre = (dx: number, dy: number) => Math.hypot(dx, dy) > UMBRAL_ARRASTRE;
 
+/** El recorte de pantalla lo hace #nubes; el ancla sigue moviéndose fuera de sus bordes. */
+export function proyectarAncla(ancla: HTMLElement, punto: Pick<Vec3, "x" | "y" | "z">, w: number, h: number, ready: boolean) {
+  const delante = punto.z >= -1 && punto.z < 1 && Number.isFinite(punto.x) && Number.isFinite(punto.y);
+  ancla.classList.toggle("on", delante && ready);
+  // No dejar la última posición visible mientras se desvanece una nube detrás de la cámara.
+  ancla.style.visibility = delante ? "" : "hidden";
+  if (delante) {
+    ancla.style.transform = `translate3d(${(punto.x * 0.5 + 0.5) * w}px,${(-punto.y * 0.5 + 0.5) * h}px,0)`;
+  }
+}
+
 const EL_MIN = -35;
 const EL_MAX = 80;
 const grados = (r: number) => (r * 180) / Math.PI;
