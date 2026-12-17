@@ -5,12 +5,11 @@ import type { Vec3 } from "./tipos";
 /** Movimiento del puntero, en píxeles, a partir del cual un toque pasa a ser un arrastre. */
 export const UMBRAL_ARRASTRE = 6;
 
-/** Todos los rótulos conservan este plano; solo los PNG cambian de distancia. */
+/** Plano original común de las nubes y sus rótulos. */
 export const DISTANCIA_TEXTO = 10;
 
-/** Rango de cuatro unidades, siempre detrás del texto y dentro de la esfera del cielo. */
-export const profundidadImagen = (azar: number) =>
-  DISTANCIA_TEXTO + 0.5 + Math.max(0, Math.min(1, azar)) * 4;
+/** Sin azar: todas las imágenes recuperan la misma distancia original. */
+export const DISTANCIA_IMAGEN = DISTANCIA_TEXTO;
 
 export const esArrastre = (dx: number, dy: number) => Math.hypot(dx, dy) > UMBRAL_ARRASTRE;
 

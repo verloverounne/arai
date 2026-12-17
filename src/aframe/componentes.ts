@@ -2,7 +2,7 @@
 import { SERVICIOS } from "@/data/servicios";
 import { imagenBruma } from "./cielo";
 import { esMovil, estado, rad } from "./estado";
-import { DISTANCIA_TEXTO, oscilacion, profundidadImagen } from "./nubes";
+import { DISTANCIA_IMAGEN, DISTANCIA_TEXTO, oscilacion } from "./nubes";
 import type { AEntity, AFrame, AScene, Vec3 } from "./tipos";
 
 interface ComponenteCielo {
@@ -56,9 +56,6 @@ export function registrarComponentes(AFRAME: AFrame) {
   AFRAME.registerComponent("nubes", {
     init(this: ComponenteNubes) {
       this.v = new AFRAME.THREE.Vector3();
-      if (estado.profundidades.length !== SERVICIOS.length) {
-        estado.profundidades = SERVICIOS.map(() => profundidadImagen(Math.random()));
-      }
     },
     tock(this: ComponenteNubes) {
       const cam = this.el.camera;
@@ -87,8 +84,8 @@ export function registrarComponentes(AFRAME: AFrame) {
           ancla.style.transform = `translate3d(${(this.v.x * 0.5 + 0.5) * w}px,${(-this.v.y * 0.5 + 0.5) * h}px,0)`;
         }
         const imagen = estado.imagenes[i];
-        const distancia = estado.profundidades[i];
-        if (!imagen || distancia === undefined) return;
+        const distancia = DISTANCIA_IMAGEN;
+        if (!imagen) return;
         this.v
           .set(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e))
           .multiplyScalar(distancia);

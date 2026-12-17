@@ -17,8 +17,6 @@ export const estado = {
   anclas: [] as (HTMLElement | null)[],
   /** PNG independientes: todos quedan detrás de la capa completa de rótulos. */
   imagenes: [] as (HTMLElement | null)[],
-  /** Distancias elegidas una vez en el navegador, estables durante la visita. */
-  profundidades: [] as number[],
   /** Lugar actual de cada nube en el cielo, en grados; cambia cuando la persona la arrastra. */
   posiciones: SERVICIOS.map((s) => ({ az: s.az, el: s.el })),
   /** Cámara de la escena, para pasar de un punto de la pantalla a un punto del cielo. */

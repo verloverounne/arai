@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { angulosDe, DISTANCIA_TEXTO, esArrastre, profundidadImagen } from "@/aframe/nubes";
+import { angulosDe, DISTANCIA_TEXTO, DISTANCIA_IMAGEN, esArrastre } from "@/aframe/nubes";
 import { ALTURA_VISTA, ESCALA_INICIAL, RADIO_CIELO } from "@/aframe/cielo";
 import { registrarComponentes } from "@/aframe/componentes";
 import { estado } from "@/aframe/estado";
@@ -9,29 +9,17 @@ import type { AFrame, Vec3 } from "@/aframe/tipos";
 const rad = (g: number) => (g * Math.PI) / 180;
 
 describe("Profundidad de las imágenes", () => {
-  it("cada PNG queda detrás del plano común de todos los textos", () => {
-    for (const azar of [0, 0.2, 0.5, 0.8, 1]) {
-      expect(profundidadImagen(azar)).toBeGreaterThan(DISTANCIA_TEXTO);
-    }
+  it("todas las imágenes recuperan el plano original común, sin azar", () => {
+    expect(DISTANCIA_IMAGEN).toBe(10);
+    expect(DISTANCIA_IMAGEN).toBe(DISTANCIA_TEXTO);
   });
 
-  it("el azar cambia solo la distancia de la imagen, no el plano del texto", () => {
-    expect(profundidadImagen(0)).not.toBe(profundidadImagen(1));
-    expect(DISTANCIA_TEXTO).toBe(10);
-  });
-
-  it("limita la variación aleatoria a exactamente cuatro unidades", () => {
-    expect(profundidadImagen(1) - profundidadImagen(0)).toBe(4);
-    expect(profundidadImagen(-1)).toBe(profundidadImagen(0));
-    expect(profundidadImagen(2)).toBe(profundidadImagen(1));
-  });
-
-  it("hasta la nube más lejana queda dentro del cielo desde su tamaño inicial", () => {
+  it("las imágenes quedan dentro del cielo desde su tamaño inicial", () => {
     const bordeMasCercano = RADIO_CIELO * (ESCALA_INICIAL - ALTURA_VISTA) - 1.6;
-    expect(profundidadImagen(1)).toBeLessThan(bordeMasCercano);
+    expect(DISTANCIA_IMAGEN).toBeLessThan(bordeMasCercano);
   });
 
-  it("no encoge el PNG al alejarlo: conserva su escala visible anterior", () => {
+  it("conserva la misma profundidad y tamaño al proyectar cada nube", () => {
     let proyectar: ((this: unknown) => void) | undefined;
     registrarComponentes({
       components: {},
@@ -41,7 +29,7 @@ describe("Profundidad de las imágenes", () => {
     } as AFrame);
     const ancla = document.createElement("div");
     const imagen = document.createElement("div");
-    const anterior = { anclas: estado.anclas, imagenes: estado.imagenes, profundidades: estado.profundidades, camara: estado.camara };
+    const anterior = { anclas: estado.anclas, imagenes: estado.imagenes, camara: estado.camara };
     estado.anclas = [ancla];
     estado.imagenes = [imagen];
     const v: Vec3 = {
@@ -54,10 +42,10 @@ describe("Profundidad de las imágenes", () => {
     };
     try {
       expect(proyectar).toBeDefined();
-      for (const azar of [0, 0.5, 1]) {
-        estado.profundidades = [profundidadImagen(azar)];
+      for (let i = 0; i < 6; i++) {
         proyectar?.call({ el: { camera: { updateMatrixWorld() {} } }, v });
         expect(imagen.style.transform).toContain("scale(1)");
+        expect(imagen.dataset["profundidad"]).toBe("10");
       }
     } finally {
       Object.assign(estado, anterior);
