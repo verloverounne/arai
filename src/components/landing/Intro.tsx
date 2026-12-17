@@ -11,7 +11,7 @@ export function Intro({ fuera, onEntrar }: Props) {
         <button type="button" id="entrar" onClick={onEntrar}>
           <img src="/assets/arai-logo-vertical-navy.png" alt="ARAI" width={240} height={203} />
           {/* Solo se ve al pasar el cursor o enfocar el logo. */}
-          <span className="btn rotulo">Andar por las nubes</span>
+          <span className="btn rotulo">SUMERGIRSE EN LAS NUBES</span>
         </button>
         <p>
           Producimos el material audiovisual de los pueblos del Iberá y lo convertimos en
