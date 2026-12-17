@@ -1,4 +1,4 @@
-# Punto de vista y crecimiento del cielo
-- [x] Punto de vista un 15% más arriba en el eje vertical.
-- [x] La esfera del cielo crece suavemente al entrar.
-- [x] Verificar en escritorio, tablet y celular; compilación y tests.
+# Nubes integradas y profundidad
+- [x] Empatar el tono y la saturación con las nubes del fondo, manteniendo fusión pantalla.
+- [x] Distribuir las imágenes a profundidades aleatorias detrás de todos los textos, sin mover estos.
+- [x] Comprobar giro, arrastre y apertura en escritorio y celular; pasar pruebas.

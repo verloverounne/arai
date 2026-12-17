@@ -2,7 +2,7 @@
 import { SERVICIOS } from "@/data/servicios";
 import { imagenBruma } from "./cielo";
 import { esMovil, estado, rad } from "./estado";
-import { oscilacion } from "./nubes";
+import { DISTANCIA_TEXTO, oscilacion, profundidadImagen } from "./nubes";
 import type { AEntity, AFrame, AScene, Vec3 } from "./tipos";
 
 interface ComponenteCielo {
@@ -56,6 +56,9 @@ export function registrarComponentes(AFRAME: AFrame) {
   AFRAME.registerComponent("nubes", {
     init(this: ComponenteNubes) {
       this.v = new AFRAME.THREE.Vector3();
+      if (estado.profundidades.length !== SERVICIOS.length) {
+        estado.profundidades = SERVICIOS.map(() => profundidadImagen(Math.random()));
+      }
     },
     tock(this: ComponenteNubes) {
       const cam = this.el.camera;
@@ -74,13 +77,29 @@ export function registrarComponentes(AFRAME: AFrame) {
         const e = rad(pos.el + osc.el);
         this.v
           .set(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e))
-          .multiplyScalar(10);
+          .multiplyScalar(DISTANCIA_TEXTO);
         this.v.y += 1.6;
         this.v.project(cam);
         const visible = this.v.z < 1 && Math.abs(this.v.x) < 1.15 && Math.abs(this.v.y) < 1.15;
         ancla.classList.toggle("on", visible && estado.ready);
+        ancla.dataset["profundidad"] = `${DISTANCIA_TEXTO}`;
         if (visible) {
           ancla.style.transform = `translate3d(${(this.v.x * 0.5 + 0.5) * w}px,${(-this.v.y * 0.5 + 0.5) * h}px,0)`;
+        }
+        const imagen = estado.imagenes[i];
+        const distancia = estado.profundidades[i];
+        if (!imagen || distancia === undefined) return;
+        this.v
+          .set(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e))
+          .multiplyScalar(distancia);
+        this.v.y += 1.6;
+        this.v.project(cam);
+        // Compartir visibilidad y ángulos mantiene el PNG ligado a su botón al arrastrar.
+        imagen.classList.toggle("on", visible && estado.ready);
+        imagen.dataset["profundidad"] = `${distancia}`;
+        imagen.style.zIndex = `${Math.round((20 - distancia) * 100)}`;
+        if (visible) {
+          imagen.style.transform = `translate3d(${(this.v.x * 0.5 + 0.5) * w}px,${(-this.v.y * 0.5 + 0.5) * h}px,0) scale(${DISTANCIA_TEXTO / distancia})`;
         }
       });
     },
