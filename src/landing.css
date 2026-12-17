@@ -3,7 +3,7 @@
  * Los colores y la tipografía viven en las variables de :root.
  */
 @font-face{font-family:'M PLUS Rounded 1c';font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/MPLUSRounded1c-Regular.woff2) format('woff2')}@font-face{font-family:'M PLUS Rounded 1c';font-weight:500;font-style:normal;font-display:swap;src:url(/assets/fonts/MPLUSRounded1c-Medium.woff2) format('woff2')}@font-face{font-family:'M PLUS Rounded 1c';font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/MPLUSRounded1c-Bold.woff2) format('woff2')}@font-face{font-family:'M PLUS Rounded 1c';font-weight:800;font-style:normal;font-display:swap;src:url(/assets/fonts/MPLUSRounded1c-ExtraBold.woff2) format('woff2')}
-:root{--azul:#0066E2;--cielo:#008BFC;--indigo:#1420DD;--rosa:#FE2C73;--texto-nube:#FE2768;--menta:#05FBA4;--resplandor:#FFF83B;--noche:#26224D;--claro:#F9F9FA;--pale:#CEDFF1;--mono:'M PLUS Rounded 1c',system-ui,sans-serif;--sans:'M PLUS Rounded 1c',system-ui,sans-serif}
+:root{--tinta:#000;--barra:calc(clamp(12px,2.4vw,24px)*2 + 44px);--azul:#0066E2;--cielo:#008BFC;--indigo:#1420DD;--rosa:#FE2C73;--texto-nube:#FE2768;--menta:#05FBA4;--resplandor:#FFF83B;--noche:#26224D;--claro:#F9F9FA;--pale:#CEDFF1;--mono:'M PLUS Rounded 1c',system-ui,sans-serif;--sans:'M PLUS Rounded 1c',system-ui,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--noche);color:#fff;font-family:var(--sans);-webkit-tap-highlight-color:transparent}
 a-scene{position:fixed;inset:0}
@@ -15,27 +15,36 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* HUD */
 #hud{position:fixed;inset:0;pointer-events:none;z-index:5}
 #hud>*{pointer-events:auto}
-@media(max-width:700px){#b-lista .l{display:none}}
-#marca{position:absolute;left:clamp(14px,3vw,32px);top:clamp(12px,2.4vw,24px);display:block}
+/* Barra superior: logo, menú de servicios y lista. Solo sus controles reciben el puntero. */
+#barra{position:absolute;left:0;right:0;top:0;height:var(--barra);padding:0 clamp(12px,3vw,32px);display:flex;align-items:center;gap:clamp(12px,2vw,28px);pointer-events:none}
+#barra>*{pointer-events:auto}
+#marca{flex:0 0 auto;display:block}
 #marca img{width:auto;height:clamp(30px,4.4vw,44px);display:block}
-#acciones{position:absolute;right:clamp(12px,3vw,32px);top:clamp(12px,2.4vw,24px);display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#menu{flex:1 1 auto;min-width:0;display:flex;justify-content:center;align-items:center;gap:clamp(14px,2vw,30px);transition:opacity .8s}
+.enlace{position:relative;flex:0 1 auto;min-height:44px;max-width:16ch;padding:0 2px;border:0;background:none;color:var(--tinta);font-family:var(--mono);font-weight:800;font-size:12px;letter-spacing:.05em;line-height:1.25;text-transform:uppercase;text-align:center;text-wrap:balance;transition:color .2s}
+/* Subrayado de extremos redondeados, del grosor del trazo del logo. */
+.enlace::after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:4px;border-radius:999px;background:var(--indigo);transform:scaleX(0);transition:transform .25s}
+.enlace:hover,.enlace:focus-visible,.enlace[aria-current="true"]{color:var(--indigo)}
+.enlace:hover::after,.enlace:focus-visible::after,.enlace[aria-current="true"]::after{transform:scaleX(1)}
+#b-lista{flex:0 0 auto;margin-left:auto}
+#b-menu{display:none;flex:0 0 auto;width:44px;height:44px;padding:0;border:0;background:none;color:var(--tinta);place-items:center;transition:color .2s}
+#b-menu:hover,#b-menu:focus-visible,#b-menu[aria-expanded="true"]{color:var(--indigo)}
+#b-menu path,.video path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+/* En la bienvenida el menú no se puede usar, así que no se muestra. */
+.arai.inicio #menu,.arai.inicio #b-menu{visibility:hidden;opacity:0}
+@media(min-width:1440px){.enlace{max-width:none}}
+@media(max-width:1439px){#b-lista .l{display:none}}
+/* Pantallas angostas: los enlaces se pliegan en un menú que abre la hamburguesa. */
+@media(max-width:999px){#b-menu{display:grid}#menu{display:none;position:absolute;top:calc(100% - 6px);right:clamp(12px,3vw,32px);flex-direction:column;align-items:flex-start;gap:4px;width:min(320px,calc(100vw - 24px));padding:16px 24px;border-radius:22px;background:rgba(249,249,250,.94);backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(38,34,77,.25)}#menu.abierto{display:flex}.enlace{max-width:none;text-align:left;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.enlace,.enlace::after{transition:none}}
+/* Contacto: botón redondo de WhatsApp, siempre a mano abajo a la derecha. */
+#wa{position:fixed;z-index:13;right:calc(clamp(14px,3vw,28px) + env(safe-area-inset-right));bottom:calc(clamp(14px,3vw,28px) + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;border-radius:50%}
+#wa path{fill:currentColor}
 .btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(38,34,77,.75);backdrop-filter:blur(14px);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;text-decoration:none;color:#fff}
 .btn:hover,.btn:focus{color:var(--menta);border-color:var(--menta);box-shadow:0 0 14px rgba(255,248,59,.45)}
 #pista{font-weight:700;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none!important;opacity:0;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:8px 14px;border-radius:999px;background:rgba(38,34,77,.55);transition:opacity .6s;white-space:nowrap}
 /* Espera a que se vaya la bienvenida antes de mostrarse. */
 #pista.visible{opacity:1;transition:opacity .6s 1.2s}
-/* En la bienvenida la barra inferior no se puede usar, así que no se muestra. */
-#chips{transition:opacity .8s}
-.arai.inicio #chips{visibility:hidden;opacity:0}
-#chips{position:absolute;left:0;right:0;bottom:0;padding:10px clamp(10px,3vw,32px) calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;background:none}
-#chips.mas-izq{mask-image:linear-gradient(to right,transparent,#000 36px)}
-#chips.mas-der{mask-image:linear-gradient(to left,transparent,#000 36px)}
-#chips.mas-izq.mas-der{mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
-#chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(38,34,77,.75);backdrop-filter:blur(14px);color:#fff;font-family:var(--mono);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
-.chip:hover,.chip:focus,.chip[aria-current="true"]{color:var(--menta);border-color:var(--menta);box-shadow:0 0 14px rgba(255,248,59,.45)}
-/* Centrado con márgenes: si los botones no entran, la barra se desplaza sin recortar el primero. */
-@media(min-width:900px){#chips>:first-child{margin-left:auto}#chips>:last-child{margin-right:auto}.arai.panel #chips{right:min(440px,100%)}.arai.panel #chips>:first-child{margin-left:0}}
 
 /* Nubes ancladas */
 #nubes{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
@@ -62,7 +71,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.nube{animation:none}.anchor,.nube-imagen,.isotipo-vidrio,.nube::before{transition:none}.nube:hover .nube-imagen,.nube:focus .nube-imagen{transform:none}}
 
 /* Panel y tarjeta de servicio (la ficha se comparte con la vista de lista) */
-#panel{position:fixed;z-index:8;right:0;top:0;bottom:0;width:min(460px,100%);background:rgba(38,34,77,.68);backdrop-filter:blur(2px);padding:clamp(28px,4vw,48px);padding-bottom:calc(clamp(28px,4vw,48px) + env(safe-area-inset-bottom));overflow:auto;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:28px;border-left:1.5px solid rgba(255,255,255,.25)}
+#panel{position:fixed;z-index:8;right:0;top:0;bottom:0;width:min(460px,100%);background:rgba(38,34,77,.68);backdrop-filter:blur(2px);padding:clamp(28px,4vw,48px);padding-bottom:calc(clamp(28px,4vw,48px) + 72px + env(safe-area-inset-bottom));overflow:auto;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:28px;border-left:1.5px solid rgba(255,255,255,.25)}
 #panel.abierto{transform:none}
 .ficha{display:flex;flex-direction:column;gap:22px;color:#fff}
 .ficha .cat{font-weight:800;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--menta)}
@@ -71,13 +80,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ficha ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
 .ficha li{font-size:16px;line-height:1.5;padding-left:24px;position:relative}
 .ficha li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:2px;background:var(--menta)}
-/* Si los botones no entran en una fila se apilan, y cada uno ocupa todo el ancho. */
-.ficha .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
-.ficha .cta .btn{flex:1 1 230px;padding:8px 18px}
+/* Espacio 16:9 para el video corto del servicio, con botón de pantalla completa. */
+.video{position:relative;aspect-ratio:16/9;width:100%;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.1);border:1.5px dashed rgba(255,255,255,.45);display:grid;place-items:center;color:#fff}
+.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.video-vacio{display:grid;justify-items:center;gap:6px;font-family:var(--mono);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.video-pantalla{position:absolute;right:8px;bottom:8px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(38,34,77,.6);color:#fff;display:grid;place-items:center}
+.video-pantalla:hover,.video-pantalla:focus-visible{color:var(--menta)}
+.video.amplio{aspect-ratio:auto;width:100%;height:100%;border:0;border-radius:0;background:#000}
+.video:fullscreen{aspect-ratio:auto;width:100%;height:100%;border:0;border-radius:0;background:#000}
+.video.amplio{position:fixed;inset:0;z-index:20}
 #panel .nav{display:flex;gap:12px;margin-top:auto;padding-top:24px;border-top:1px solid rgba(255,255,255,.2)}
 #panel .nav .btn{flex:1 1 0}
 #cerrar{align-self:flex-end;flex:0 0 auto;min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);background:transparent;font-size:22px;line-height:1}
-@media(max-width:700px){#acciones .btn{min-height:44px;padding:0 12px;font-size:11px}#panel{width:100%;border-left:0;padding-top:calc(24px + env(safe-area-inset-top));transform:translateY(105%)}#panel.abierto{transform:none}}
+/* Con lugar, la tarjeta empieza debajo de la barra para no tapar el menú. */
+@media(min-width:701px){#panel{top:var(--barra)}}
+@media(max-width:700px){#b-lista{padding:0 12px;font-size:11px}#panel{width:100%;border-left:0;padding-top:calc(24px + env(safe-area-inset-top));transform:translateY(105%)}#panel.abierto{transform:none}}
 
 /* Intro */
 #intro{position:fixed;inset:0;z-index:9;display:grid;place-items:center;text-align:center;padding:24px;color:var(--noche);transition:opacity 1.6s ease;background:radial-gradient(closest-side,rgba(249,249,250,.86),rgba(249,249,250,0))}
@@ -94,7 +111,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #intro small{font-weight:700;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
 
 /* Lista alternativa: un botón por nube que despliega su tarjeta */
-#lista{position:fixed;inset:0;z-index:12;background:var(--claro);color:var(--noche);overflow:auto;padding:clamp(28px,6vw,72px) clamp(24px,6vw,72px);display:none}
+#lista{position:fixed;inset:0;z-index:12;background:var(--claro);color:var(--noche);overflow:auto;padding:clamp(28px,6vw,72px) clamp(24px,6vw,72px) calc(clamp(28px,6vw,72px) + 72px);display:none}
 #lista.abierta{display:block}
 #lista .in{max-width:720px;margin:0 auto;display:grid;gap:32px}
 #lista h1{font-family:var(--mono);font-weight:800;font-size:clamp(28px,5vw,44px);margin:0;line-height:1.1}

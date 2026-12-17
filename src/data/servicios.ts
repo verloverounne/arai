@@ -4,6 +4,8 @@ export interface Servicio {
   cat: string;
   nube: string;
   imagen: string;
+  /** Video corto 16:9 de la tarjeta; sin él se muestra el espacio reservado. */
+  video?: string;
   az: number;
   el: number;
   big?: boolean;
