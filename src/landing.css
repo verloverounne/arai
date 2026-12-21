@@ -3,7 +3,7 @@
  * Los colores y la tipografía viven en las variables de :root.
  */
 @font-face{font-family:'M PLUS Rounded 1c';font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/MPLUSRounded1c-Regular.woff2) format('woff2')}@font-face{font-family:'M PLUS Rounded 1c';font-weight:500;font-style:normal;font-display:swap;src:url(/assets/fonts/MPLUSRounded1c-Medium.woff2) format('woff2')}@font-face{font-family:'M PLUS Rounded 1c';font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/MPLUSRounded1c-Bold.woff2) format('woff2')}@font-face{font-family:'M PLUS Rounded 1c';font-weight:800;font-style:normal;font-display:swap;src:url(/assets/fonts/MPLUSRounded1c-ExtraBold.woff2) format('woff2')}
-:root{--brillo:drop-shadow(0 0 4px rgba(20,32,221,.45)) drop-shadow(0 0 12px rgba(20,32,221,.25));--tinta:#000;--barra:calc(clamp(12px,2.4vw,24px)*2 + 44px);--azul:#0066E2;--cielo:#008BFC;--indigo:#1420DD;--rosa:#FE2C73;--texto-nube:#FE2768;--menta:#05FBA4;--resplandor:#FFF83B;--noche:#26224D;--claro:#F9F9FA;--pale:#CEDFF1;--mono:'M PLUS Rounded 1c',system-ui,sans-serif;--sans:'M PLUS Rounded 1c',system-ui,sans-serif}
+:root{--brillo:drop-shadow(0 0 4px rgba(20,32,221,.45)) drop-shadow(0 0 12px rgba(20,32,221,.25));--tinta:#000;--barra:calc(clamp(12px,2.4vw,24px)*2 + 44px);--azul:#0066E2;--cielo:#008BFC;--indigo:#1420DD;--rosa:#FE2C73;--texto-nube:#1420DD;--menta:#05FBA4;--resplandor:#FFF83B;--noche:#26224D;--claro:#F9F9FA;--pale:#CEDFF1;--mono:'M PLUS Rounded 1c',system-ui,sans-serif;--sans:'M PLUS Rounded 1c',system-ui,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--noche);color:#fff;font-family:var(--sans);-webkit-tap-highlight-color:transparent}
 a-scene{position:fixed;inset:0}
@@ -16,7 +16,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #hud{position:fixed;inset:0;pointer-events:none;z-index:5}
 #hud>*{pointer-events:auto}
 /* Barra superior: logo, menú de servicios y lista. Solo sus controles reciben el puntero. */
-#barra{position:absolute;left:0;right:0;top:0;height:var(--barra);padding:0 clamp(12px,3vw,32px);display:flex;align-items:center;gap:clamp(12px,2vw,28px);pointer-events:none}
+#barra{position:absolute;left:0;right:0;top:0;height:var(--barra);padding:0 clamp(12px,3vw,32px);display:flex;align-items:center;gap:clamp(12px,2vw,28px);background:rgba(0,102,226,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:none}
 #barra>*{pointer-events:auto}
 #marca{flex:0 0 auto;display:block}
 #marca img{width:auto;height:clamp(30px,4.4vw,44px);display:block}
@@ -42,6 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .arai.inicio #menu,.arai.inicio #b-menu,.arai.inicio #b-lista,.arai.inicio #b-silencio{visibility:hidden;opacity:0}
 @media(min-width:1440px){.enlace{max-width:none}}
 @media(max-width:1439px){#b-lista .l{display:none}}
+@media(min-width:1000px){:where(#menu) .enlace{color:#fff}}
 /* Pantallas angostas: los enlaces se pliegan en un menú que abre la hamburguesa. */
 @media(max-width:999px){#b-menu{display:grid}#menu{display:none;position:absolute;top:calc(100% - 6px);right:clamp(12px,3vw,32px);flex-direction:column;align-items:flex-start;gap:4px;width:min(320px,calc(100vw - 24px));padding:16px 24px;border-radius:22px;background:rgba(249,249,250,.94);backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(38,34,77,.25)}#menu.abierto{display:flex}.enlace{max-width:none;text-align:left;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.enlace,.enlace::after{transition:none}}
