@@ -24,15 +24,15 @@ export function Panel({ abierto, indice, onCerrar, onAnterior, onSiguiente }: Pr
       aria-labelledby="p-titulo"
       tabIndex={-1}
     >
-      <button type="button" id="cerrar" aria-label="Cerrar" onClick={onCerrar}>
+      <button type="button" className="enlace" id="cerrar" aria-label="Cerrar" onClick={onCerrar}>
         ×
       </button>
       <Ficha servicio={s} prefijo="p" />
       <div className="nav">
-        <button type="button" className="btn" id="p-ant" onClick={onAnterior}>
+        <button type="button" className="enlace" id="p-ant" onClick={onAnterior}>
           ← Anterior
         </button>
-        <button type="button" className="btn" id="p-sig" onClick={onSiguiente}>
+        <button type="button" className="enlace" id="p-sig" onClick={onSiguiente}>
           Siguiente →
         </button>
       </div>

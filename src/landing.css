@@ -43,11 +43,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Pantallas angostas: los enlaces se pliegan en un menú que abre la hamburguesa. */
 @media(max-width:999px){#b-menu{display:grid}#menu{display:none;position:absolute;top:calc(100% - 6px);right:clamp(12px,3vw,32px);flex-direction:column;align-items:flex-start;gap:4px;width:min(320px,calc(100vw - 24px));padding:16px 24px;border-radius:22px;background:rgba(249,249,250,.94);backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(38,34,77,.25)}#menu.abierto{display:flex}.enlace{max-width:none;text-align:left;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.enlace,.enlace::after{transition:none}}
-/* Contacto: botón redondo de WhatsApp, siempre a mano abajo a la derecha. */
-#wa{position:fixed;z-index:13;right:calc(clamp(14px,3vw,28px) + env(safe-area-inset-right));bottom:calc(clamp(14px,3vw,28px) + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;border-radius:50%}
+/* Contacto: ícono de WhatsApp sin forma ni relleno, siempre a mano abajo a la derecha. */
+#wa{position:fixed;z-index:13;right:calc(clamp(14px,3vw,28px) + env(safe-area-inset-right));bottom:calc(clamp(14px,3vw,28px) + env(safe-area-inset-bottom));display:grid;place-items:center;width:56px;height:56px;padding:0;color:var(--rosa)}
+#wa::after{display:none}
+#wa:hover,#wa:focus-visible{color:var(--indigo)}
 #wa path{fill:currentColor}
-.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.7);background:rgba(38,34,77,.75);backdrop-filter:blur(14px);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;text-decoration:none;color:#fff}
-.btn:hover,.btn:focus{color:var(--menta);border-color:var(--menta);box-shadow:0 0 14px rgba(255,248,59,.45)}
+/* Todo control del sitio usa .enlace: solo texto o ícono, sin forma, relleno ni borde. */
 #pista{font-weight:700;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none!important;opacity:0;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:8px 14px;border-radius:999px;background:rgba(38,34,77,.55);transition:opacity .6s;white-space:nowrap}
 /* Espera a que se vaya la bienvenida antes de mostrarse. */
 #pista.visible{opacity:1;transition:opacity .6s 1.2s}
@@ -90,14 +91,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .video{position:relative;aspect-ratio:16/9;width:100%;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.1);border:1.5px dashed rgba(255,255,255,.45);display:grid;place-items:center;color:#fff}
 .video video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .video-vacio{display:grid;justify-items:center;gap:6px;font-family:var(--mono);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
-.video-pantalla{position:absolute;right:8px;bottom:8px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(38,34,77,.6);color:#fff;display:grid;place-items:center}
-.video-pantalla:hover,.video-pantalla:focus-visible{color:var(--menta)}
+.video-pantalla{position:absolute;right:8px;bottom:8px;width:44px;height:44px;padding:0;border:0;background:none;color:#fff;display:grid;place-items:center;filter:drop-shadow(0 1px 3px rgba(38,34,77,.7));transition:color .2s}
+.video-pantalla:hover,.video-pantalla:focus-visible{color:var(--rosa)}
 .video.amplio{aspect-ratio:auto;width:100%;height:100%;border:0;border-radius:0;background:#000}
 .video:fullscreen{aspect-ratio:auto;width:100%;height:100%;border:0;border-radius:0;background:#000}
 .video.amplio{position:fixed;inset:0;z-index:20}
-#panel .nav{display:flex;gap:12px;margin-top:auto;padding-top:24px;border-top:1px solid rgba(255,255,255,.2)}
-#panel .nav .btn{flex:1 1 0}
-#cerrar{align-self:flex-end;flex:0 0 auto;min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);background:transparent;font-size:22px;line-height:1}
+#panel .nav{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:24px;border-top:1px solid rgba(255,255,255,.2)}
+/* Sobre el azul oscuro de la tarjeta los enlaces van en blanco y pasan a magenta. */
+#panel .enlace{max-width:none;color:#fff}
+#panel .enlace::after{background:var(--rosa)}
+#panel .enlace:hover,#panel .enlace:focus-visible{color:var(--rosa)}
+#cerrar{align-self:flex-end;flex:0 0 auto;min-width:44px;min-height:44px;padding:0;font-size:30px;line-height:1}
+#cerrar::after{display:none}
 /* Con lugar, la tarjeta empieza debajo de la barra para no tapar el menú. */
 @media(min-width:701px){#panel{top:var(--barra)}}
 @media(max-width:700px){#panel{width:100%;border-left:0;padding-top:calc(24px + env(safe-area-inset-top));transform:translateY(105%)}#panel.abierto{transform:none}}
@@ -109,11 +114,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 #entrar{display:grid;gap:14px;justify-items:center;padding:0;border:0;background:none;color:inherit;cursor:pointer}
 #intro img{width:min(240px,56vw);height:auto;display:block;transition:transform .3s}
 #entrar:hover img,#entrar:focus-visible img{transform:scale(1.04)}
-#entrar .rotulo{opacity:0;transition:opacity .3s}
-#entrar:hover .rotulo,#entrar:focus-visible .rotulo{opacity:1;color:var(--menta);border-color:var(--menta);box-shadow:0 0 14px rgba(255,248,59,.45)}
+#entrar .rotulo{display:grid;place-items:center;max-width:none;font-size:14px;color:var(--indigo);opacity:0;transition:opacity .3s}
+#entrar:hover .rotulo,#entrar:focus-visible .rotulo{opacity:1}
+#entrar:hover .rotulo::after,#entrar:focus-visible .rotulo::after{transform:scaleX(1)}
 #entrar:focus-visible{outline:none}
 #intro p{margin:0;font-size:clamp(17px,2.4vw,20px);line-height:1.45;font-weight:500}
-#intro .btn{font-size:14px;padding:0 26px;min-height:52px}
 #intro small{font-weight:700;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
 
 /* Lista alternativa: un botón por nube que despliega su tarjeta */

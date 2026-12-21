@@ -185,7 +185,7 @@ export function Landing() {
 
       <a
         id="wa"
-        className="btn"
+        className="enlace"
         href={enlaceWhatsApp(consulta)}
         target="_blank"
         rel="noopener"
