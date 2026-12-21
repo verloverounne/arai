@@ -1,3 +1,3 @@
-# Lista sobre video de nubes
-- [x] Video de fondo en ida y vuelta, sin salto al repetirse.
-- [x] Hover magenta en los enlaces de la lista.
+# Encabezado en blanco y texto de nubes
+- [x] Logo, hamburguesa, Lista y silencio en blanco.
+- [x] Texto de las nubes al doble de tamaño.
