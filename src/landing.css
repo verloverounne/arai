@@ -124,7 +124,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 #lista .lista-fondo::after{content:"";position:absolute;inset:0;background:rgba(38,34,77,.38)}
 #lista .in{max-width:720px;margin:0 auto;display:grid;gap:32px;position:relative}
 #lista .enlace{max-width:none;color:#fff;text-align:left;font-weight:800;text-shadow:0 1px 8px rgba(38,34,77,.4)}
-#lista .enlace:hover,#lista .enlace:focus-visible,#lista .enlace[aria-expanded="true"]{color:var(--indigo);text-shadow:none}
+#lista .enlace:hover,#lista .enlace:focus-visible,#lista .enlace[aria-expanded="true"]{color:var(--rosa);text-shadow:none}
+#lista .enlace::after{background:var(--rosa)}
 #lista .enlace[aria-expanded="true"]::after{transform:scaleX(1)}
 #lista h1{font-family:var(--mono);font-weight:800;font-size:clamp(28px,5vw,44px);margin:0;line-height:1.1}
 #lista .lead{font-size:19px;line-height:1.6;margin:0;max-width:60ch}

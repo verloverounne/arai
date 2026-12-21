@@ -1,7 +1,8 @@
 // Vista alternativa (también en /?lista): un botón por nube que despliega su misma tarjeta.
 import { useEffect, useRef, useState } from "react";
 
-import fondo from "@/assets/nubes-y-yacare.mp4.asset.json";
+// El video ya trae la ida y la vuelta, así el bucle no salta al reiniciarse.
+import fondo from "@/assets/nubes-y-yacare-ida-y-vuelta.mp4.asset.json";
 import respaldo from "@/assets/nubes-y-yacare.jpg.asset.json";
 import { SERVICIOS } from "@/data/servicios";
 
