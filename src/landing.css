@@ -3,7 +3,7 @@
  * Los colores y la tipografía viven en las variables de :root.
  */
 @font-face{font-family:'M PLUS Rounded 1c';font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/MPLUSRounded1c-Regular.woff2) format('woff2')}@font-face{font-family:'M PLUS Rounded 1c';font-weight:500;font-style:normal;font-display:swap;src:url(/assets/fonts/MPLUSRounded1c-Medium.woff2) format('woff2')}@font-face{font-family:'M PLUS Rounded 1c';font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/MPLUSRounded1c-Bold.woff2) format('woff2')}@font-face{font-family:'M PLUS Rounded 1c';font-weight:800;font-style:normal;font-display:swap;src:url(/assets/fonts/MPLUSRounded1c-ExtraBold.woff2) format('woff2')}
-:root{--brillo:drop-shadow(0 0 5px rgba(255,248,59,.8)) drop-shadow(0 0 14px rgba(255,248,59,.45));--tinta:#000;--barra:calc(clamp(12px,2.4vw,24px)*2 + 44px);--azul:#0066E2;--cielo:#008BFC;--indigo:#1420DD;--rosa:#FE2C73;--texto-nube:#FE2768;--menta:#05FBA4;--resplandor:#FFF83B;--noche:#26224D;--claro:#F9F9FA;--pale:#CEDFF1;--mono:'M PLUS Rounded 1c',system-ui,sans-serif;--sans:'M PLUS Rounded 1c',system-ui,sans-serif}
+:root{--brillo:drop-shadow(0 0 4px rgba(20,32,221,.45)) drop-shadow(0 0 12px rgba(20,32,221,.25));--tinta:#000;--barra:calc(clamp(12px,2.4vw,24px)*2 + 44px);--azul:#0066E2;--cielo:#008BFC;--indigo:#1420DD;--rosa:#FE2C73;--texto-nube:#FE2768;--menta:#05FBA4;--resplandor:#FFF83B;--noche:#26224D;--claro:#F9F9FA;--pale:#CEDFF1;--mono:'M PLUS Rounded 1c',system-ui,sans-serif;--sans:'M PLUS Rounded 1c',system-ui,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--noche);color:#fff;font-family:var(--sans);-webkit-tap-highlight-color:transparent}
 a-scene{position:fixed;inset:0}
@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .enlace::after{content:"";position:absolute;left:2px;right:2px;bottom:0;height:4px;border-radius:999px;background:var(--indigo);transform:scaleX(0);transition:transform .25s}
 .enlace:hover,.enlace:focus-visible,.enlace[aria-current="true"]{color:var(--indigo)}
 .enlace:hover::after,.enlace:focus-visible::after,.enlace[aria-current="true"]::after{transform:scaleX(1)}
-/* Resplandor amarillo que tenían los botones con relleno: ahora rodea el texto, el subrayado o el ícono. */
+/* Resplandor azul eléctrico y sutil alrededor del texto, el subrayado o el ícono. */
 .enlace:hover,.enlace:focus-visible,.enlace[aria-current="true"],.enlace[aria-expanded="true"],#b-menu:hover,#b-menu:focus-visible,#b-menu[aria-expanded="true"],#entrar:hover .rotulo,#entrar:focus-visible .rotulo{filter:var(--brillo)}
 #b-lista{flex:0 0 auto;margin-left:auto;color:var(--rosa);padding:0;max-width:none}
 #b-lista::after{left:0;right:0;background:currentColor}
