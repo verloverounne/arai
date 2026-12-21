@@ -117,17 +117,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 #intro small{font-weight:700;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
 
 /* Lista alternativa: un botón por nube que despliega su tarjeta */
-#lista{position:fixed;inset:0;z-index:12;background:var(--claro);color:var(--noche);overflow:auto;padding:clamp(28px,6vw,72px) clamp(24px,6vw,72px) calc(clamp(28px,6vw,72px) + 72px);display:none}
+#lista{position:fixed;inset:0;z-index:12;isolation:isolate;background:var(--noche);color:#fff;overflow:auto;padding:clamp(28px,6vw,72px) clamp(24px,6vw,72px) calc(clamp(28px,6vw,72px) + 72px);display:none}
 #lista.abierta{display:block}
-#lista .in{max-width:720px;margin:0 auto;display:grid;gap:32px}
+#lista .lista-fondo{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#lista .lista-fondo img,#lista .lista-fondo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#lista .lista-fondo::after{content:"";position:absolute;inset:0;background:rgba(38,34,77,.38)}
+#lista .in{max-width:720px;margin:0 auto;display:grid;gap:32px;position:relative}
+#lista .enlace{max-width:none;color:#fff;text-align:left;font-weight:800;text-shadow:0 1px 8px rgba(38,34,77,.4)}
+#lista .enlace:hover,#lista .enlace:focus-visible,#lista .enlace[aria-expanded="true"]{color:var(--indigo);text-shadow:none}
+#lista .enlace[aria-expanded="true"]::after{transform:scaleX(1)}
 #lista h1{font-family:var(--mono);font-weight:800;font-size:clamp(28px,5vw,44px);margin:0;line-height:1.1}
 #lista .lead{font-size:19px;line-height:1.6;margin:0;max-width:60ch}
 #lista .cerrar{justify-self:end}
 #l-items{margin:0;padding:0;list-style:none;display:grid;gap:16px}
 #l-items>li{display:grid;gap:16px}
-#l-items .item{width:100%;min-height:60px;padding:12px 24px;justify-content:space-between;text-align:left;font-size:14px}
+#l-items .item{width:100%;min-height:60px;padding:12px 2px;display:flex;align-items:center;gap:20px;justify-content:space-between;text-align:left;font-size:clamp(16px,2vw,20px)}
+#l-items .item>span:first-child{min-width:0;overflow-wrap:anywhere}
 #l-items .item .signo{font-size:20px;line-height:1}
-#l-items .tarjeta{background:rgba(38,34,77,.94);border-radius:24px;padding:clamp(28px,5vw,48px);margin-bottom:8px;animation:despliega .35s ease}
+#l-items .tarjeta{background:rgba(38,34,77,.68);backdrop-filter:blur(2px);border-radius:24px;padding:clamp(28px,5vw,48px);margin-bottom:8px;animation:despliega .35s ease}
 @keyframes despliega{from{opacity:0;transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){#l-items .tarjeta{animation:none}}
 
