@@ -26,7 +26,7 @@ export function Ficha({ servicio: s, prefijo }: Props) {
     <div className="ficha">
       <div className={amplio ? "video amplio" : "video"} id={`${prefijo}-video`} ref={caja}>
         {s?.video ? (
-          <video src={s.video} controls playsInline preload="none" />
+          <video src={s.video} poster={s.portada} controls playsInline preload="none" />
         ) : (
           <span className="video-vacio">
             <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true">

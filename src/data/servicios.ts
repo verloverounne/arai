@@ -1,3 +1,6 @@
+import recorridoPortada from "@/assets/estero-alma-recorrido-360.jpg.asset.json";
+import recorridoVideo from "@/assets/estero-alma-recorrido-360.mp4.asset.json";
+
 // Las seis nubes de la landing. `az` y `el` son la posición de cada nube en el cielo, en grados.
 export interface Servicio {
   id: string;
@@ -6,6 +9,8 @@ export interface Servicio {
   imagen: string;
   /** Video corto 16:9 de la tarjeta; sin él se muestra el espacio reservado. */
   video?: string;
+  /** Imagen que se ve antes de reproducir el video. */
+  portada?: string;
   az: number;
   el: number;
   big?: boolean;
@@ -50,6 +55,8 @@ export const SERVICIOS: Servicio[] = [
     cat: "Servicio 2",
     nube: "Recorridos 360° y VR",
     imagen: "/assets/nubes/nube-3.png",
+    video: recorridoVideo.url,
+    portada: recorridoPortada.url,
     az: 45,
     el: 25,
     bajada:
